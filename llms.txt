@@ -11,6 +11,7 @@
 - Email: info@panambara.lk
 - Office hours: Monday to Friday 9:00 am to 5:00 pm, Saturday 9:00 am to 1:00 pm, closed Sunday
 - Facebook: https://www.facebook.com/PBSolutionsSL/
+- LinkedIn: https://www.linkedin.com/company/panambara-business-solutions
 - YouTube: https://www.youtube.com/channel/UCYsc7NPU5trLjidRzrCPwHA
 
 ## Services
@@ -25,6 +26,7 @@
 
 ## Pages
 - [About us](https://kavindugunathilaka.github.io/pbs-website/about-us/)
+- [CEO’s message: why PBS was started](https://kavindugunathilaka.github.io/pbs-website/ceo-message/)
 - [Contact us](https://kavindugunathilaka.github.io/pbs-website/contact-us/)
 - [Frequently asked questions](https://kavindugunathilaka.github.io/pbs-website/faq/)
 

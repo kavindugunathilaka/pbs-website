@@ -346,3 +346,61 @@ REELS = [
     dict(id="yX8wqarXu5k", en="Sole proprietorship or company?", si="තනි පුද්ගල ව්‍යාපාරයක්ද? Company එකක්ද?",
          topic="Business structure", seconds=67, upload="2026-07-24T07:18:29-07:00"),
 ]
+
+
+# ---------------------------------------------------------------------------
+# The CEO's statement, exactly as supplied by the owner (only typography applied).
+# ---------------------------------------------------------------------------
+CEO_DATE = "2026-11-28"
+CEO = dict(
+    title="Why I Started Panambara Business Solutions (PBS)",
+    subtitle="My Journey, My Vision and My Commitment to Empowering Businesses",
+    intro=[
+        "Every successful business begins with a vision. For me, establishing Panambara Business Solutions (Pvt) Ltd (PBS) was more than starting a company. It was about turning years of professional experience, knowledge and passion into something meaningful \u2013 a business that helps other businesses grow, improve and succeed.",
+    ],
+    sections=[
+        dict(h="My Professional Journey", p=[
+            "Throughout my professional career, I have had the opportunity to work in finance, accounting, taxation and business management. Over the years, I gained valuable experience working closely with business owners, management teams and employees, particularly in understanding the financial and operational challenges faced by businesses.",
+            "My professional journey taught me that accounting and finance are not simply about preparing financial statements, calculating taxes or maintaining records. They are essential tools for making better decisions, managing risks, improving profitability and building sustainable businesses.",
+            "However, I also observed a common challenge among many small and medium-sized enterprises (SMEs) in Sri Lanka.",
+            "Many business owners work extremely hard to develop their businesses, but they do not always have access to the professional guidance and financial management support they need. Some struggle with tax compliance, proper accounting systems, internal controls, payroll management and business planning. Others make important business decisions without having reliable financial information.",
+            "I began to realise that there was an opportunity to make a meaningful difference.",
+        ]),
+        dict(h="Why I Decided to Start PBS", p=[
+            "I wanted to create a professional business consultancy that would bring practical business knowledge, financial expertise and reliable professional services together under one roof.",
+            "My intention was not simply to establish another accounting or consultancy firm. I wanted to build a business partner that understands the real challenges of entrepreneurs and supports them throughout their business journey.",
+            "I believe every business, regardless of its size, deserves access to proper financial guidance, professional advice and effective management solutions.",
+            "Small businesses should not have to wait until they become large companies to establish good financial practices, internal controls and compliance systems.",
+            "This belief became the foundation of Panambara Business Solutions.",
+        ]),
+        dict(h="What I Want to Achieve Through PBS", p=[
+            "My vision is to help businesses operate professionally, manage their finances effectively and achieve sustainable growth.",
+            "Through PBS, I aim to provide practical and reliable solutions in several important areas:",
+        ], areas=[
+            ("Tax Consultancy and Compliance", "Helping businesses and individuals understand their tax responsibilities and meet statutory requirements accurately and on time.", "taxation-tax-consultancy"),
+            ("Business Registration and Corporate Compliance", "Supporting entrepreneurs in establishing businesses and maintaining the necessary statutory and regulatory compliance.", "corporate-compliance"),
+            ("Accounting and Financial Management", "Helping businesses maintain proper financial records, understand their financial performance and make informed decisions.", "financial-management-accounting"),
+            ("Internal Auditing and Risk Management", "Strengthening internal controls, identifying weaknesses and improving operational efficiency.", "audit-assurance"),
+            ("Payroll Management", "Providing reliable payroll solutions and supporting employers in meeting their statutory responsibilities.", "payroll-management"),
+            ("Business and Management Consultancy", "Helping entrepreneurs identify business challenges, improve performance and plan for future growth.", "business-advisory-consultancy"),
+            ("Marketing and Digital Solutions", "Supporting businesses in improving their market presence and reaching potential customers.", "digital-marketing"),
+        ], after=[
+            "My objective is to provide solutions that are not only technically correct but also practical, affordable and valuable to the businesses we serve.",
+        ]),
+        dict(h="My Belief: Professional Guidance Should Be Accessible to Every Business", p=[
+            "One of the strongest reasons behind starting PBS is my belief that professional knowledge should create value beyond the walls of large organisations.",
+            "A small entrepreneur, a family-owned business and an established company may have different requirements, but all of them need sound financial management and professional guidance.",
+            "I want PBS to be a place where business owners can discuss their challenges openly, understand their financial position and receive practical advice that helps them move forward.",
+            "I also believe that a successful consultancy is built on trust, integrity, accountability and long-term relationships \u2013 not simply on providing a service and completing an assignment.",
+        ]),
+        dict(h="Looking Ahead", p=[
+            "Starting PBS is an important milestone in my professional journey. It represents my decision to use my knowledge and experience to create something of lasting value for the business community.",
+            "I understand that building a successful consultancy requires dedication, continuous learning and the confidence of clients. I am committed to maintaining professional standards, staying updated with regulatory changes and delivering services with responsibility and integrity.",
+            "My ambition is to see PBS grow into a trusted business solutions partner for entrepreneurs, SMEs and established organisations in Sri Lanka.",
+        ]),
+    ],
+    quote="I started PBS with a simple but powerful belief: Every business deserves the opportunity to grow with the right knowledge, guidance and professional support.",
+    teaser="I wanted to build a business partner that understands the real challenges of entrepreneurs and supports them throughout their business journey.",
+    closing="This is not just a business for me. It is a commitment to helping other businesses build stronger foundations, make better decisions and achieve their goals.",
+    signoff="Panambara Business Solutions (Pvt) Ltd \u2013 Your Trusted Partner in Business Growth.",
+)

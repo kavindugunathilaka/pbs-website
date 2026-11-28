@@ -14,6 +14,8 @@ assets/images/                     logo images
 assets/images/team/                team photo crops (WebP) and the 1200x630 share image
 tools/build.py                     generates every .html page, sitemap.xml, robots.txt and llms.txt
 tools/content.py                   service wording, FAQs, headline numbers, reel titles and the "last updated" date
+tools/make_logo.py                 makes the logo and favicons from the two artwork files (kept outside this repo)
+ceo-message/                       the CEO's statement (text in tools/content.py)
 tools/make_photos.py               makes the photo crops from the original 2000x1125 photos (kept outside this repo)
 CONTENT_REVIEW.md                  what changed in the copy and what the owner must confirm
 SEO_AEO_GEO.md                     search, AI-answer and local visibility: what is built, what the owner must do, how to test

@@ -17,7 +17,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import (CONTENT_UPDATED, CONTENT_UPDATED_ISO, FAQ_GENERAL, HOME_FAQ_PICK, HOME_OVERVIEW, LEGAL_UPDATED,  # noqa: E402
+from content import (CEO, CEO_DATE, CONTENT_UPDATED, CONTENT_UPDATED_ISO, FAQ_GENERAL, HOME_FAQ_PICK, HOME_OVERVIEW, LEGAL_UPDATED,  # noqa: E402
                      OTHER, PRIMARY, REELS, SERVICE_PHOTO, SERVICES, STATS, STATS_SOURCE, STEPS, common_faqs)
 PHOTO_ALT = {
     "card-1": "Four PBS team members in green PBS polo shirts reviewing documents together at a laptop",
@@ -38,6 +38,7 @@ EMAIL = "info@panambara.lk"
 ADDRESS = "240/A, Old Railway Street, Eheliyagoda"
 FACEBOOK = "https://www.facebook.com/PBSolutionsSL/"
 YOUTUBE = "https://www.youtube.com/channel/UCYsc7NPU5trLjidRzrCPwHA"
+LINKEDIN = "https://www.linkedin.com/company/panambara-business-solutions"
 OTHER_LINES = [("070 167 9811", "+94701679811"), ("074 244 8951", "+94742448951"), ("036 226 0888", "+94362260888")]
 
 SLUGS = {sv["slug"]: sv for sv in SERVICES}
@@ -100,9 +101,9 @@ def business_ld():
         "@context": "https://schema.org", "@type": "AccountingService", "@id": SITE_URL + "/#business",
         "name": NAME, "alternateName": "PBS", "slogan": "Your Trusted Tax & Finance Partner",
         "description": HOME_OVERVIEW, "foundingDate": "2015", "url": SITE_URL + "/",
-        "logo": SITE_URL + "/assets/images/logo-badge-512.png", "image": SITE_URL + "/assets/images/team/og-share.jpg",
+        "logo": SITE_URL + "/assets/images/logo.png", "image": SITE_URL + "/assets/images/team/og-share.jpg",
         "telephone": PHONE_TEL, "email": EMAIL,
-        "sameAs": [FACEBOOK, YOUTUBE],
+        "sameAs": [FACEBOOK, LINKEDIN, YOUTUBE],
         "address": {"@type": "PostalAddress", "streetAddress": "240/A, Old Railway Street", "addressLocality": "Eheliyagoda", "addressCountry": "LK"},
         "areaServed": [{"@type": "City", "name": "Eheliyagoda"}, {"@type": "Country", "name": "Sri Lanka"}],
         "knowsAbout": [sv["title"] for sv in SERVICES],
@@ -191,8 +192,10 @@ def head(r, title, desc, path, extra=(), home=False, noindex=False, modified=Non
 <meta property="og:image:height" content="630">
 <meta property="og:updated_time" content="{modified or CONTENT_UPDATED_ISO}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="{r}assets/images/logo-badge-512.png">
-<link rel="apple-touch-icon" href="{r}assets/images/logo-badge-512.png">
+<link rel="icon" href="{r}favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="{r}assets/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="{r}assets/images/favicon-192.png">
+<link rel="apple-touch-icon" href="{r}assets/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600&display=swap" rel="stylesheet">
@@ -237,7 +240,7 @@ def nav(r, current):
     return f"""{topbar(r)}<header class="nav" id="nav">
   <div class="nav-pill">
     <a href="{home}" class="brand" aria-label="{NAME}, home">
-      <img src="{r}assets/images/logo-badge-256.webp" alt="" width="40" height="40" class="brand-mark">
+      <span class="brand-plate"><img src="{r}assets/images/logo.webp" alt="" width="526" height="160" class="brand-logo"></span>
       <span class="brand-text"><strong>Panambara</strong><em>Business Solutions</em></span>
     </a>
 
@@ -305,7 +308,7 @@ def footer(r):
   <div class="container footer-top">
     <div class="footer-brand">
       <a href="{home}" class="brand" aria-label="{NAME}, home">
-        <img src="{r}assets/images/logo-badge-256.webp" alt="" width="48" height="48" class="brand-mark" loading="lazy">
+        <span class="brand-plate"><img src="{r}assets/images/logo.webp" alt="" width="526" height="160" class="brand-logo" loading="lazy"></span>
         <span class="brand-text"><strong>Panambara</strong><em>Business Solutions</em></span>
       </a>
       <p class="footer-blurb">Tax, accounting, audit, advisory, compliance, payroll, web development and digital marketing in Eheliyagoda, Sri&nbsp;Lanka.</p>
@@ -316,6 +319,7 @@ def footer(r):
       <h4>Panambara</h4>
       <a href="{home}">Home</a>
       <a href="{r}about-us/">About Us</a>
+      <a href="{r}ceo-message/">CEO&rsquo;s Message</a>
       <a href="{r}contact-us/">Contact Us</a>
       <a href="{r}faq/">FAQ</a>
       <a href="{r}terms-and-conditions/">Terms &amp; Conditions</a>
@@ -527,6 +531,22 @@ def build_home():
         <li><span class="why-ico"><svg class="i"><use href="#i-check"/></svg></span><div><strong>A real local office</strong><p>Find us on Old Railway Street, Eheliyagoda, or reach us by phone and WhatsApp.</p></div></li>
       </ul>
       <a href="about-us/" class="btn btn-dark">About us <svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- CEO MESSAGE -->
+<section class="section ceo" id="ceo">
+  <div class="container">
+    <div class="ceo-card reveal">
+      <div class="ceo-card-mark"><img src="assets/images/logo-mark.webp" alt="" width="222" height="360" loading="lazy"></div>
+      <div>
+        <p class="eyebrow">A message from our CEO</p>
+        <h2>Why I started <em>PBS</em></h2>
+        <blockquote>&ldquo;{CEO["quote"]}&rdquo;</blockquote>
+        <p>&ldquo;{CEO["teaser"]}&rdquo;</p>
+        <a href="ceo-message/" class="btn btn-dark">Read the full message <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
@@ -755,6 +775,7 @@ def build_about():
         <h2>Straightforward advice. <em>Careful work.</em></h2>
         <p class="lead">Panambara Business Solutions is an accounting and tax practice in Eheliyagoda, established in 2015. We look after the numbers and the filings, so owners can look after the business.</p>
         <p>Tax, accounting, audit support, compliance, payroll, web development and digital marketing are handled by one team that you can actually reach, by phone, on WhatsApp or in person at our office. We work with individuals, startups, SMEs, partnerships and companies.</p>
+        <a href="{r}ceo-message/" class="btn btn-dark">Read our CEO&rsquo;s message <svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
       <ul class="ticks reveal">
         <li>One team for tax, accounts, compliance, payroll and digital services</li>
@@ -927,6 +948,61 @@ def build_404():
     write("404.html", h + body + footer(r))
 
 
+def build_ceo():
+    r = "../"
+    trail = [("CEO&rsquo;s Message", "")]
+    paras = lambda items: "".join(f"<p>{e(t)}</p>" for t in items)
+    body_html, toc = [], []
+    for sec in CEO["sections"]:
+        anchor = slugify(sec["h"])
+        toc.append(f'<li><a href="#{anchor}">{e(sec["h"])}</a></li>')
+        part = f'<h2 id="{anchor}">{e(sec["h"])}</h2>{paras(sec["p"])}'
+        if sec.get("areas"):
+            cards = "".join(
+                f'<li><a href="{r}services/{slug}/"><strong>{e(t)}</strong><span>{e(d)}</span></a></li>' for t, d, slug in sec["areas"])
+            part += f'<ul class="ceo-areas">{cards}</ul>{paras(sec.get("after", []))}'
+        body_html.append(part)
+    url = f"{SITE_URL}/ceo-message/"
+    article_ld = {"@context": "https://schema.org", "@type": "Article", "@id": url + "#article", "headline": CEO["title"],
+                  "description": CEO["subtitle"], "url": url, "inLanguage": "en-LK", "dateModified": CEO_DATE,
+                  "image": SITE_URL + "/assets/images/team/og-share.jpg",
+                  "author": {"@id": SITE_URL + "/#business"}, "publisher": {"@id": SITE_URL + "/#business"},
+                  "mainEntityOfPage": {"@id": url + "#webpage"}}
+    h = head(r, "Why I Started PBS | CEO\u2019s Message",
+             "The CEO of Panambara Business Solutions on the journey, vision and commitment behind PBS and its support for businesses in Sri Lanka.",
+             "ceo-message/", [business_ld(), article_ld, breadcrumb_ld([("Home", ""), ("CEO\u2019s Message", "ceo-message/")])], modified=CEO_DATE)
+    body = f"""{nav(r, "ceo")}
+<main id="main">
+{page_hero(r, trail, "Why I started <em>Panambara Business Solutions</em>", e(CEO["subtitle"]) + ".", actions=False)}
+<section class="section ceo-page">
+  <div class="container svc-layout">
+    <article class="ceo-article">
+      <div class="ceo-intro">{paras(CEO["intro"])}</div>
+      {"".join(body_html)}
+      <blockquote class="ceo-quote">&ldquo;{e(CEO["quote"])}&rdquo;</blockquote>
+      <p>{e(CEO["closing"])}</p>
+      <p class="ceo-sign">{e(CEO["signoff"])}</p>
+    </article>
+    <aside class="svc-aside">
+      <div class="aside-card">
+        <p class="aside-label">Talk to us</p>
+        <a href="tel:{PHONE_TEL}" class="aside-phone tnum">{PHONE}</a>
+        <a href="{WA}" class="btn btn-wa btn-block" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp us</a>
+        <a href="{r}contact-us/#form" class="btn btn-outline btn-block">Book a consultation</a>
+      </div>
+      <div class="aside-card">
+        <p class="aside-label">In this message</p>
+        <ul class="aside-list">{"".join(toc)}</ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{cta_band(r)}
+</main>
+"""
+    write("ceo-message/index.html", h + body + footer(r))
+
+
 def build_faq():
     r = "../"
     trail = [("FAQ", "")]
@@ -951,8 +1027,8 @@ def build_faq():
 
 
 def build_seo_files():
-    pages = ([("", CONTENT_UPDATED_ISO), ("services/", CONTENT_UPDATED_ISO)] + [(f"services/{sv['slug']}/", CONTENT_UPDATED_ISO) for sv in SERVICES] +
-             [("about-us/", CONTENT_UPDATED_ISO), ("contact-us/", CONTENT_UPDATED_ISO), ("faq/", CONTENT_UPDATED_ISO),
+    pages = ([("", CEO_DATE), ("ceo-message/", CEO_DATE), ("services/", CONTENT_UPDATED_ISO)] + [(f"services/{sv['slug']}/", CONTENT_UPDATED_ISO) for sv in SERVICES] +
+             [("about-us/", CEO_DATE), ("contact-us/", CONTENT_UPDATED_ISO), ("faq/", CONTENT_UPDATED_ISO),
               ("terms-and-conditions/", "2026-11-06"), ("privacy-policy/", "2026-11-06")])
     urls = "".join(f"  <url><loc>{SITE_URL}/{pth}</loc><lastmod>{d}</lastmod></url>\n" for pth, d in pages)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
@@ -971,6 +1047,7 @@ def build_seo_files():
 - Email: {EMAIL}
 - Office hours: Monday to Friday 9:00 am to 5:00 pm, Saturday 9:00 am to 1:00 pm, closed Sunday
 - Facebook: {FACEBOOK}
+- LinkedIn: {LINKEDIN}
 - YouTube: {YOUTUBE}
 
 ## Services
@@ -978,6 +1055,7 @@ def build_seo_files():
 
 ## Pages
 - [About us]({SITE_URL}/about-us/)
+- [CEO\u2019s message: why PBS was started]({SITE_URL}/ceo-message/)
 - [Contact us]({SITE_URL}/contact-us/)
 - [Frequently asked questions]({SITE_URL}/faq/)
 
@@ -998,8 +1076,9 @@ if __name__ == "__main__":
         build_service(svc)
     build_about()
     build_contact()
+    build_ceo()
     build_faq()
     build_legal()
     build_404()
     build_seo_files()
-    print(f"built {len(SERVICES) + 7} pages + 404 + sitemap + robots + llms.txt for {SITE_URL}")
+    print(f"built {len(SERVICES) + 8} pages + 404 + sitemap + robots + llms.txt for {SITE_URL}")

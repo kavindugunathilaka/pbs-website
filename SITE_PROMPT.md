@@ -42,6 +42,9 @@ No testimonials until real quotes exist.
 ## Service pages
 Dark page hero with breadcrumbs, a 40-60 word overview of the service directly under the heading, "Last updated", "Book a consultation" and call buttons. Then: who it's for (chips), what we handle (checked list), how it works (four steps), common questions (7-8 answer-first questions, native `<details>`, stable `#faq-...` anchors), sticky "Talk to us" card with other services, CTA band. Corporate Compliance shows "Stay compliant. Stay organized." Each page has Service, FAQPage, WebPage and BreadcrumbList JSON-LD. The eight services: Taxation & Tax Consultancy, Financial Management & Accounting, Audit & Assurance, Business Advisory & Consultancy, Corporate Compliance & Regulatory Affairs, Payroll Management (EPF / ETF), Web Development, Digital Marketing.
 
+## CEO's message
+`/ceo-message/`: the owner's statement word for word (My Professional Journey, Why I Decided to Start PBS, What I Want to Achieve Through PBS with seven service cards, My Belief, Looking Ahead), a pull quote, a sidebar with contact and contents. Home page teaser after "Why Panambara"; linked from About and the footer. Logo: bars + "PBS" on a white plate in header and footer; favicon: the bars mark.
+
 ## About / Contact / Legal
 - **About:** team photo with caption, who we are, ticks, eight-service grid, visit block.
 - **Contact:** huge phone number, Call/WhatsApp/Email, address, other lines, hours with live status, socials, form that sends via WhatsApp or email (stores nothing), greyscale map.

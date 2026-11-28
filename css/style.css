@@ -131,7 +131,10 @@ p{text-wrap:pretty}
 .nav.is-scrolled .nav-pill{background:rgba(4,26,18,.88);box-shadow:0 18px 40px -18px rgba(0,0,0,.55);border-color:rgba(255,255,255,.1)}
 
 .brand{display:flex;align-items:center;gap:12px;flex:none}
-.brand-mark{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(234,211,148,.5)}
+.brand-plate{display:flex;align-items:center;flex:none;padding:6px 10px;border-radius:12px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.brand-logo{height:28px;width:auto}
+.footer .brand-logo{height:38px}
+@media (max-width:420px){.brand-logo{height:24px}.brand-plate{padding:5px 8px}.brand{gap:9px}}
 .brand-text{display:flex;flex-direction:column;line-height:1.1}
 .brand-text strong{font-family:var(--ff-display);font-weight:800;font-size:1.08rem;letter-spacing:0;color:#fff}
 .brand-text em{font-style:normal;font-size:.58rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-300);margin-top:3px}
@@ -714,3 +717,25 @@ h2 em{color:var(--gold-700)}
 .faq-page{background:var(--paper)}
 .faq-page .container{max-width:880px}
 @media (max-width:900px){.faq-layout{grid-template-columns:1fr}}
+
+/* ---------- CEO message ---------- */
+.ceo{background:var(--paper-2)}
+.ceo-card{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,2fr);gap:clamp(28px,5vw,72px);align-items:center;background:#fff;border:1px solid var(--line);border-radius:30px;padding:clamp(28px,5vw,64px);box-shadow:var(--card-shadow)}
+.ceo-card-mark{display:grid;place-items:center}
+.ceo-card-mark img{height:clamp(150px,22vw,290px);width:auto}
+.ceo-card h2{margin-bottom:1.3rem}
+.ceo-card blockquote{margin:0 0 1.2rem;padding-left:20px;border-left:3px solid var(--gold-500);font-size:clamp(1.1rem,1.8vw,1.4rem);font-weight:600;line-height:1.55;color:var(--forest-800)}
+.ceo-card p:not(.eyebrow){color:var(--muted);margin-bottom:1.6rem;max-width:62ch}
+.ceo-page{background:var(--paper)}
+.ceo-article p{color:var(--ink-2);line-height:1.85;margin-bottom:1.1rem;max-width:68ch}
+.ceo-intro p{font-size:clamp(1.1rem,1.7vw,1.3rem);line-height:1.75;color:var(--forest-800)}
+.ceo-article h2{font-size:clamp(1.4rem,2.3vw,1.85rem);margin:2.6rem 0 1.1rem;scroll-margin-top:110px}
+.ceo-areas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:1.4rem 0 1.6rem}
+.ceo-areas a{display:flex;flex-direction:column;gap:6px;height:100%;padding:20px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--card-shadow);transition:border-color .4s,transform .4s var(--ease)}
+.ceo-areas a:hover{border-color:rgba(200,162,74,.8);transform:translateY(-3px)}
+.ceo-areas strong{font-size:1rem;line-height:1.35;color:var(--forest-900)}
+.ceo-areas span{font-size:.92rem;line-height:1.6;color:var(--muted)}
+.ceo-quote{margin:2.8rem 0 1.6rem;padding:clamp(24px,3.4vw,40px);background:var(--forest-900);color:#fff;border-radius:24px;border-left:4px solid var(--gold-500);font-size:clamp(1.2rem,2.2vw,1.65rem);font-weight:700;line-height:1.5;letter-spacing:-.01em}
+.ceo-sign{font-weight:700;color:var(--forest-800) !important}
+@media (max-width:760px){.ceo-card{grid-template-columns:1fr}.ceo-card-mark{justify-content:start}.ceo-card-mark img{height:110px}}
+@media (max-width:640px){.ceo-areas{grid-template-columns:1fr}}

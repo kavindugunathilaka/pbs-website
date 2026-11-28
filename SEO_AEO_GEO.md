@@ -34,11 +34,12 @@ On-page work alone is rarely enough. AI engines and Google trust what **other so
 1. **Google Business Profile (most important for local).** Create or claim it, category "Accountant" or "Tax consultant" (plus "Business consultant"), and enter the name **exactly** as "Panambara Business Solutions", address "240/A, Old Railway Street, Eheliyagoda", phone 071 666 4111, hours Mon-Fri 9-5 and Sat 9-1, the website address, services, and real photos. Then send me the profile link so I add it to the website's `sameAs` and map link.
 2. **Real reviews.** Ask satisfied clients (with their permission) to leave Google reviews. Reply to every review.
 3. **Make every profile say the same thing.** Same business name, address, phone and a one-line description on Facebook, YouTube, LinkedIn and TikTok. Put the website address in each bio.
-4. **A LinkedIn *company* page.** The link currently on the site is a personal profile.
+4. **LinkedIn company page** (linked on the site): complete its About section with the same name, address, phone and website, and post regularly.
 5. **Own domain.** Host the site on the business domain (the email already uses `panambara.lk`). I rebuild with `SITE_URL=https://www.panambara.lk python tools/build.py` so canonical links, sitemap and social previews use it.
 6. **Google Search Console and Bing Webmaster Tools.** Verify the domain and submit `/sitemap.xml`. Also claim **Bing Places** (feeds Copilot/ChatGPT search) and **Apple Business Connect**.
 7. **Third-party mentions.** Get listed in local business directories, any professional body PBS belongs to, and local news or community pages. Consistent name, address and phone on each.
-8. **Named experts and credentials.** AI engines cite pages with a named person and credential. Send the name, role and qualifications of the people who lead tax, audit and company secretarial work (with permission) and I add short bios and author lines.
+8. **Named experts and credentials.** The CEO's message page is the natural place: send the CEO's name, qualifications and a photo.
+   Also: AI engines cite pages with a named person and credential. Send the name, role and qualifications of the people who lead tax, audit and company secretarial work (with permission) and I add short bios and author lines.
 9. **Evidence for the headline numbers.** For each number on the home page fill in the table below, then I add a short "how we count this" panel.
 
 | Number shown | What exactly is counted | Source (records / analytics) | Date collected | Limits |

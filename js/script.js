@@ -6,7 +6,7 @@
      ------------------------------------------------------------------ */
   const SOCIAL = {
     facebook: 'https://www.facebook.com/PBSolutionsSL/',
-    linkedin: 'https://www.linkedin.com/in/deepani-panambara-6a226b141',
+    linkedin: 'https://www.linkedin.com/company/panambara-business-solutions',
     tiktok:   '',
     youtube:  'https://www.youtube.com/channel/UCYsc7NPU5trLjidRzrCPwHA'
   };
