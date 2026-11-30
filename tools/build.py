@@ -32,6 +32,7 @@ PHOTO_ALT = {
 SITE_URL = os.environ.get("SITE_URL", "https://kavindugunathilaka.github.io/pbs-website").rstrip("/")
 TODAY = datetime.date.today()
 NAME = "Panambara Business Solutions"
+LEGAL_NAME = NAME + " (Pvt)&nbsp;Ltd"   # registered name, used in the footer and legal pages
 PHONE, PHONE_TEL = "071 666 4111", "+94716664111"
 WA = "https://wa.me/94716664111"
 EMAIL = "info@panambara.lk"
@@ -341,7 +342,7 @@ def footer(r):
   </div>
 
   <div class="container footer-bottom">
-    <p>&copy; <span id="year">{TODAY.year}</span> {NAME}. All rights reserved.</p>
+    <p>&copy; <span id="year">{TODAY.year}</span> {LEGAL_NAME}. All rights reserved.</p>
     <a href="#main" class="to-top">Back to top <svg class="i"><use href="#i-arrow"/></svg></a>
   </div>
 </footer>
@@ -884,7 +885,7 @@ def legal_page(slug, title, desc, intro, sections):
     r = "../"
     trail = [(title, "")]
     secs = "".join(f"<h2>{e(t)}</h2>{b}" for t, b in sections)
-    h = head(r, f"{title} | {NAME}", desc, f"{slug}/", [business_ld(), breadcrumb_ld([("Home", ""), (title, f"{slug}/")])], modified="2026-11-06")
+    h = head(r, f"{title} | {NAME}", desc, f"{slug}/", [business_ld(), breadcrumb_ld([("Home", ""), (title, f"{slug}/")])], modified="2026-11-30")
     body = f"""{nav(r, "legal")}
 <main id="main">
 {page_hero(r, trail, e(title), e(intro), actions=False)}
@@ -906,7 +907,7 @@ def build_legal():
         "Terms for using the Panambara Business Solutions website in Eheliyagoda, Sri Lanka, covering general information, services and liability.",
         "The terms for using this website.",
         [
-            ("About these terms", f"<p>This website is run by {NAME} (&ldquo;PBS&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) from {ADDRESS}, Sri&nbsp;Lanka. By using the site you agree to these terms. If you do not agree, please do not use it.</p>"),
+            ("About these terms", f"<p>This website is run by {LEGAL_NAME} (&ldquo;PBS&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) from {ADDRESS}, Sri&nbsp;Lanka. By using the site you agree to these terms. If you do not agree, please do not use it.</p>"),
             ("General information only", "<p>The content on this site is general information about our services. It is not tax, legal or financial advice for your situation. Laws, rates and filing requirements change, so please speak to us before acting on anything you read here.</p>"),
             ("Our services", "<p>Our services are provided under an engagement agreed with you separately. Scope, fees and timing are confirmed with you directly and are not set by this website. We take care in our work, but outcomes also depend on the information you give us and on decisions made by the relevant authorities.</p>"),
             ("Your responsibilities", "<p>If you send us information or documents, please make sure they are accurate and complete to the best of your knowledge.</p>"),
@@ -922,7 +923,7 @@ def build_legal():
         "How the Panambara Business Solutions website handles your information.",
         "What this website does, and does not do, with your information.",
         [
-            ("Who we are", f"<p>This website is run by {NAME}, {ADDRESS}, Sri&nbsp;Lanka. You can reach us at {c} or on {PHONE}.</p>"),
+            ("Who we are", f"<p>This website is run by {LEGAL_NAME}, {ADDRESS}, Sri&nbsp;Lanka. You can reach us at {c} or on {PHONE}.</p>"),
             ("What this website collects", "<p>This website has no user accounts and does not set advertising or tracking cookies of its own. Our contact form does not store anything: it opens WhatsApp or your email app with your message ready to send. What you send is then handled by that service and by us.</p>"),
             ("Content from other services", "<p>To work, this site loads some things from other providers, which may receive technical details such as your IP address and browser type under their own privacy policies:</p><ul><li><strong>Google Fonts</strong> for the typefaces on every page.</li><li><strong>Google Maps</strong> on the contact page.</li><li><strong>YouTube</strong>: video thumbnails load on the home page, and the video player loads only after you tap a reel.</li></ul>"),
             ("How we use what you send us", "<p>When you contact us we use your details to reply, to discuss and provide the services you ask for, and to keep the records the work requires.</p>"),
@@ -1029,7 +1030,7 @@ def build_faq():
 def build_seo_files():
     pages = ([("", CEO_DATE), ("ceo-message/", CEO_DATE), ("services/", CONTENT_UPDATED_ISO)] + [(f"services/{sv['slug']}/", CONTENT_UPDATED_ISO) for sv in SERVICES] +
              [("about-us/", CEO_DATE), ("contact-us/", CONTENT_UPDATED_ISO), ("faq/", CONTENT_UPDATED_ISO),
-              ("terms-and-conditions/", "2026-11-06"), ("privacy-policy/", "2026-11-06")])
+              ("terms-and-conditions/", "2026-11-30"), ("privacy-policy/", "2026-11-30")])
     urls = "".join(f"  <url><loc>{SITE_URL}/{pth}</loc><lastmod>{d}</lastmod></url>\n" for pth, d in pages)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")

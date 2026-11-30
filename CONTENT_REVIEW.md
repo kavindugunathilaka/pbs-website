@@ -54,14 +54,14 @@ Please check these before launch:
 29. **Video data for search engines.** Each reel has `VideoObject` data (title, upload date, length, thumbnail, link) so Google and AI tools can understand the videos. Dates come from YouTube.
 
 30. **CEO's message (added).** Published word for word at `/ceo-message/`, with a teaser on the home page and a link from About. Please confirm: (a) the CEO has approved it for publication, (b) their **name and a photo** if they should appear (neither was supplied, so the page is signed with the company name only), and (c) the statement's claims such as "affordable" solutions.
-31. **Registered name.** The CEO's statement uses "Panambara Business Solutions (Pvt) Ltd". The footer copyright and the Terms and Privacy pages still say "Panambara Business Solutions"; add "(Pvt) Ltd" there if it is the registered name.
+31. **Registered name (done).** "Panambara Business Solutions (Pvt) Ltd" now appears in the footer copyright and on the Terms and Privacy pages, on the owner's instruction.
 32. **Logo and favicon.** Made from the two supplied artwork files (`tools/make_logo.py`). The logo's letters are dark green, so on the dark header and footer it sits on a white plate to keep its official colours. A light (reversed) version of the logo from the designer would remove the need for the plate.
 
 ## Photos (real team photos, added)
 
 17. **Staff consent.** The photos show nine staff members. Confirm everyone shown is happy to appear on a public website.
 18. **The sign photo** is cropped to the sign only, which leaves the framed certificates beside it out of the picture. The certificates show the company's registered name and a registration number, so check what the owner is comfortable publishing before ever using a wider crop.
-19. **Legal company name.** The certificate beside the sign appears to read "Panambara Business Solutions (Pvt) Ltd". If that is right, add "(Pvt) Ltd" to the footer copyright and to the Terms and Privacy pages. I did not change the legal text without confirmation.
+19. **Legal company name.** Added; see item 31.
 20. **Alt text** describes what the photos show without naming anyone. Add names only with each person's permission.
 
 ## Deliberately left out

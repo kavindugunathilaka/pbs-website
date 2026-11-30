@@ -8,7 +8,7 @@ CONTENT_REVIEW.md for confirmation.
 
 CONTENT_UPDATED = "14 November 2026"      # change only when the content really changes
 CONTENT_UPDATED_ISO = "2026-11-14"
-LEGAL_UPDATED = "6 November 2026"
+LEGAL_UPDATED = "30 November 2026"
 
 # Headline numbers supplied by the owner (shown exactly as given).
 STATS = [
