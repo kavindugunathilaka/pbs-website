@@ -42,7 +42,7 @@ ADDRESS = "240/A, Old Railway Street, Eheliyagoda"
 FACEBOOK = "https://www.facebook.com/PBSolutionsSL/"
 YOUTUBE = "https://www.youtube.com/channel/UCYsc7NPU5trLjidRzrCPwHA"
 LINKEDIN = "https://www.linkedin.com/company/panambara-business-solutions"
-OTHER_LINES = [("070 167 9811", "+94701679811"), ("074 244 8951", "+94742448951"), ("036 226 0888", "+94362260888")]
+OTHER_LINES = [("074 244 8591", "+94742448591"), ("036 226 0888", "+94362260888")]
 
 SLUGS = {sv["slug"]: sv for sv in SERVICES}
 NUM = {6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten"}

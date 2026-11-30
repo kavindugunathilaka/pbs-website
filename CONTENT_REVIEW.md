@@ -23,7 +23,7 @@ Also added: Schema.org `AccountingService` data (address, phone, hours, services
 2. **"IRD notices & penalties" under Tax Services.** Inferred from one of the PBS ads about IRD notices and penalties. Remove if it is not a service they offer.
 3. **"Explained in plain language, in Sinhala or English".** Based on their bilingual ads. Add Tamil if they serve Tamil-speaking clients.
 5. **Office hours** (Mon–Fri 9–5, Sat 9–1) came from the owner during this project. Confirm they apply year-round.
-6. **Phone lines.** 071 666 4111 is treated as the WhatsApp number. Confirm that, and that 070 167 9811 / 074 244 8951 / 036 226 0888 are all staffed.
+6. **Phone lines.** The site uses only the three numbers given by the owner on 30 November 2026: 071 666 4111 (also WhatsApp), 074 244 8591 and 036 226 0888. Please dial 074 244 8591 once to confirm it, as the original artwork brief had its digits in a different order.
 7. **Social links (added).** Facebook (`/PBSolutionsSL`), YouTube channel and LinkedIn are live in `SOCIAL` at the top of `js/script.js`.
    - LinkedIn now points to the **company page** (`linkedin.com/company/panambara-business-solutions`), replacing the earlier personal profile.
    - No TikTok URL was supplied, so its icon stays hidden until one is added.

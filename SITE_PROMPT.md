@@ -6,7 +6,7 @@ Build a premium multi-page site for a small Sri Lankan accounting and tax practi
 - **Name:** Panambara Business Solutions (PBS), established 2015
 - **Tagline:** Your Trusted Tax & Finance Partner
 - **Address:** 240/A, Old Railway Street, Eheliyagoda, Sri Lanka
-- **Phones:** 071 666 4111 (call + WhatsApp), 070 167 9811, 074 244 8951, 036 226 0888
+- **Phones:** 071 666 4111 (call + WhatsApp), 074 244 8591, 036 226 0888
 - **Email:** info@panambara.lk
 - **Hours:** Mon–Fri 9:00 am–5:00 pm, Sat 9:00 am–1:00 pm, Sun closed
 - **Audience:** individuals, startups, SMEs, companies

@@ -7,7 +7,7 @@
 - Established: 2015
 - Address: 240/A, Old Railway Street, Eheliyagoda, Sri Lanka
 - Phone and WhatsApp: 071 666 4111
-- Other phone lines: 070 167 9811, 074 244 8951, 036 226 0888
+- Other phone lines: 074 244 8591, 036 226 0888
 - Email: info@panambara.lk
 - Office hours: Monday to Friday 9:00 am to 5:00 pm, Saturday 9:00 am to 1:00 pm, closed Sunday
 - Facebook: https://www.facebook.com/PBSolutionsSL/
@@ -30,4 +30,4 @@
 - [Contact us](https://kavindugunathilaka.github.io/pbs-website/contact-us/)
 - [Frequently asked questions](https://kavindugunathilaka.github.io/pbs-website/faq/)
 
-Last updated: 14 November 2026
+Last updated: 30 November 2026

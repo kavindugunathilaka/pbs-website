@@ -6,8 +6,8 @@ supplied. Items marked [draft] were written from the owner's short brief and are
 CONTENT_REVIEW.md for confirmation.
 """
 
-CONTENT_UPDATED = "14 November 2026"      # change only when the content really changes
-CONTENT_UPDATED_ISO = "2026-11-14"
+CONTENT_UPDATED = "30 November 2026"      # change only when the content really changes
+CONTENT_UPDATED_ISO = "2026-11-30"
 LEGAL_UPDATED = "30 November 2026"
 
 # Headline numbers supplied by the owner (shown exactly as given).
@@ -284,7 +284,7 @@ OTHER = ["corporate-compliance", "payroll-management", "web-development", "digit
 
 _LOCATION = ("Panambara Business Solutions is at 240/A, Old Railway Street, Eheliyagoda, Sri Lanka. The office is open Monday to Friday, "
              "9:00 am to 5:00 pm, and Saturday, 9:00 am to 1:00 pm. It is closed on Sunday.")
-_CONTACT = ("Call or WhatsApp 071 666 4111, or call 070 167 9811, 074 244 8951 or 036 226 0888. You can also email info@panambara.lk or use the "
+_CONTACT = ("Call or WhatsApp 071 666 4111, or call 074 244 8591 or 036 226 0888. You can also email info@panambara.lk or use the "
             "contact form, which opens WhatsApp or your email app with your message ready.")
 _COST = ("Fees depend on the work involved, so Panambara Business Solutions confirms the scope and fee with you directly. Call 071 666 4111 or message "
          "us on WhatsApp with what you need, and we explain how fees work for your case.")
