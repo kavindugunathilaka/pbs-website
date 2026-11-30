@@ -28,6 +28,7 @@ PHOTO_ALT = {
     "team-full": "The full PBS team of nine in green PBS polo shirts gathered around a laptop",
     "why-arch": "Three PBS team members working at a laptop, one pointing at the screen",
     "sign": "The illuminated PBS sign reading Panambara Business Solutions",
+    "ceo": "The CEO of Panambara Business Solutions, smiling, in a white blouse and glasses",
 }
 SITE_URL = os.environ.get("SITE_URL", "https://kavindugunathilaka.github.io/pbs-website").rstrip("/")
 TODAY = datetime.date.today()
@@ -361,7 +362,9 @@ def page_hero(r, trail, h1, lead, actions=True, extra="", photo=None):
     bc = "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in crumbs) + f'<li aria-current="page">{trail[-1][0]}</li>'
     act = (f'<div class="page-hero-actions"><a href="{r}contact-us/#form" class="btn btn-gold btn-lg">Book a consultation</a>'
            f'<a href="tel:{PHONE_TEL}" class="btn btn-ghost btn-lg"><svg class="i"><use href="#i-phone"/></svg>{PHONE}</a></div>') if actions else ""
-    fig = (f'<figure class="page-hero-photo"><img src="{r}assets/images/team/{photo}.webp" width="1200" height="750" alt="{PHOTO_ALT[photo]}"></figure>') if photo else ""
+    portrait = photo == "ceo"
+    fig = (f'<figure class="page-hero-photo{" page-hero-photo--portrait" if portrait else ""}"><img src="{r}assets/images/team/{photo}.webp" '
+           f'width="{800 if portrait else 1200}" height="{1000 if portrait else 750}" alt="{PHOTO_ALT[photo]}"></figure>') if photo else ""
     return f"""<section class="page-hero{' has-photo' if photo else ''}">
   <svg class="watermark watermark--dark" aria-hidden="true"><use href="#bars"/></svg>
   <div class="container page-hero-in">
@@ -540,7 +543,7 @@ def build_home():
 <section class="section ceo" id="ceo">
   <div class="container">
     <div class="ceo-card reveal">
-      <div class="ceo-card-mark"><img src="assets/images/logo-mark.webp" alt="" width="222" height="360" loading="lazy"></div>
+      <figure class="ceo-portrait"><img src="assets/images/team/ceo.webp" width="800" height="1000" alt="{PHOTO_ALT['ceo']}" loading="lazy"><figcaption>CEO, Panambara Business Solutions</figcaption></figure>
       <div>
         <p class="eyebrow">A message from our CEO</p>
         <h2>Why I started <em>PBS</em></h2>
@@ -966,7 +969,7 @@ def build_ceo():
     url = f"{SITE_URL}/ceo-message/"
     article_ld = {"@context": "https://schema.org", "@type": "Article", "@id": url + "#article", "headline": CEO["title"],
                   "description": CEO["subtitle"], "url": url, "inLanguage": "en-LK", "dateModified": CEO_DATE,
-                  "image": SITE_URL + "/assets/images/team/og-share.jpg",
+                  "image": SITE_URL + "/assets/images/team/ceo.webp",
                   "author": {"@id": SITE_URL + "/#business"}, "publisher": {"@id": SITE_URL + "/#business"},
                   "mainEntityOfPage": {"@id": url + "#webpage"}}
     h = head(r, "Why I Started PBS | CEO\u2019s Message",
@@ -974,7 +977,7 @@ def build_ceo():
              "ceo-message/", [business_ld(), article_ld, breadcrumb_ld([("Home", ""), ("CEO\u2019s Message", "ceo-message/")])], modified=CEO_DATE)
     body = f"""{nav(r, "ceo")}
 <main id="main">
-{page_hero(r, trail, "Why I started <em>Panambara Business Solutions</em>", e(CEO["subtitle"]) + ".", actions=False)}
+{page_hero(r, trail, "Why I started <em>Panambara Business Solutions</em>", e(CEO["subtitle"]) + ".", actions=False, photo="ceo")}
 <section class="section ceo-page">
   <div class="container svc-layout">
     <article class="ceo-article">

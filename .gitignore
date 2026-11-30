@@ -4,3 +4,7 @@
 *.woff
 *.woff2
 *.preview.png
+# original photos dropped next to pages stay out of the repo (optimised copies live in assets/)
+ceo-message/*.jpg
+ceo-message/*.jpeg
+ceo-message/*.png

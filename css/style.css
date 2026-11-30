@@ -739,3 +739,13 @@ h2 em{color:var(--gold-700)}
 .ceo-sign{font-weight:700;color:var(--forest-800) !important}
 @media (max-width:760px){.ceo-card{grid-template-columns:1fr}.ceo-card-mark{justify-content:start}.ceo-card-mark img{height:110px}}
 @media (max-width:640px){.ceo-areas{grid-template-columns:1fr}}
+
+/* ---------- CEO portrait ---------- */
+.ceo-portrait{margin:0;border-radius:24px;overflow:hidden;background:var(--forest-900);box-shadow:var(--card-shadow)}
+.ceo-portrait img{width:100%;height:auto;display:block}
+.ceo-portrait figcaption{padding:12px 16px;font-size:.84rem;font-weight:600;color:var(--gold-200)}
+.ceo-card{grid-template-columns:minmax(0,.9fr) minmax(0,2fr)}
+.page-hero-photo--portrait{aspect-ratio:4/5;max-width:380px;justify-self:end;width:100%}
+.page-hero-photo--portrait img{object-position:50% 18%}
+@media (max-width:960px){.page-hero-photo--portrait{justify-self:start;max-width:320px}}
+@media (max-width:760px){.ceo-card{grid-template-columns:1fr}.ceo-card .ceo-portrait{max-width:280px}}

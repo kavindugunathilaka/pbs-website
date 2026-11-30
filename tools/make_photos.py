@@ -64,3 +64,8 @@ for name, (n, box) in cards.items():
 
 # Social share image (1200x630) from photo 6
 save(crop(load(6), (0, 40, 2000, 1090)), "og-share.jpg", (1200, 630), 84, fmt="JPEG")
+
+# CEO portrait (4:5, keeping the head and hands), if the original is in the photos folder
+if os.path.exists(os.path.join(src, "ceo.jpg")):
+    im = Image.open(os.path.join(src, "ceo.jpg")).convert("RGB")
+    save(im.crop((0, 0, im.width, round(im.width * 1.25))), "ceo.webp", (800, 1000), 82)
