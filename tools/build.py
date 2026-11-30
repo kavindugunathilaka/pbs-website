@@ -339,6 +339,7 @@ def footer(r):
       <h4>Visit &amp; contact</h4>
       <span>{ADDRESS}</span>
       <a href="tel:{PHONE_TEL}" class="tnum">{PHONE}</a>
+      {"".join(f'<a href="tel:{tel}" class="tnum">{number}</a>' for number, tel in OTHER_LINES)}
       <a href="mailto:{EMAIL}">{EMAIL}</a>
       <span class="footer-hours">Mon&ndash;Fri 9:00&nbsp;am&ndash;5:00&nbsp;pm<br>Sat 9:00&nbsp;am&ndash;1:00&nbsp;pm</span>
     </div>

@@ -910,6 +910,9 @@ h2 em{color:var(--gold-700)}
   .ceo-areas a{align-items:center}
   .ceo-article p,.prose p,.prose li{margin-left:auto;margin-right:auto}
 
+  /* the name beside the logo stays lined up as one lockup */
+  .brand-text{text-align:left}
+
   /* footer */
   .footer .brand{justify-content:center}
   .footer-col{align-items:center}
