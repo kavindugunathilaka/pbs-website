@@ -59,6 +59,8 @@ Please check these before launch:
 
 33. **Colours matched to the logo.** The site's greens and golds were retuned to the logo artwork (green #094636, gold #ECBA63, mid-green #488856).
 
+34. **Slideshows and colour grade.** Every photo spot now cross-fades between the team photos; only the CEO's portrait stays still. All photos share one colour grade (made by `tools/make_photos.py`; the originals are unchanged).
+
 ## Photos (real team photos, added)
 
 17. **Staff consent.** The photos show nine staff members. Confirm everyone shown is happy to appear on a public website.

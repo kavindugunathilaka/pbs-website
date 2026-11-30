@@ -25,8 +25,9 @@ PHOTO_ALT = {
     "card-4": "Three PBS team members working together at a laptop, one pointing at the screen",
     "card-5": "Three PBS team members seated at a laptop with a colleague standing beside them",
     "card-6": "Four PBS team members in green polo shirts looking through documents at a laptop",
-    "team-full": "The full PBS team of nine in green PBS polo shirts gathered around a laptop",
-    "why-arch": "Three PBS team members working at a laptop, one pointing at the screen",
+    "why-4": "Three PBS team members working at a laptop, one pointing at the screen",
+    "why-1": "Three PBS team members sharing a document in front of a laptop",
+    "why-6b": "Two PBS team members in green PBS polo shirts, one seated and one beside the sofa",
     "sign": "The illuminated PBS sign reading Panambara Business Solutions",
     "ceo": "The CEO of Panambara Business Solutions, smiling, in a white blouse and glasses",
 }
@@ -356,15 +357,45 @@ def footer(r):
 """
 
 
+# Photo slideshows (every photo spot except the CEO's portrait, which stays still)
+TEAM = (3, 6, 4, 5, 1)
+
+
+def rotate(items, first):
+    i = items.index(first)
+    return items[i:] + items[:i]
+
+
+def fader(r, cls, shots, width, height, caption="", lazy=True):
+    """shots = [(file name, alt)]. The first photo is in the page; script.js loads and cross-fades the rest."""
+    imgs = []
+    for i, (name, alt) in enumerate(shots):
+        src = f"{r}assets/images/team/{name}.webp"
+        attrs = (f'class="is-on" src="{src}"' + (' loading="lazy"' if lazy else "")) if i == 0 else f'data-src="{src}"'
+        imgs.append(f'<img {attrs} width="{width}" height="{height}" alt="{alt}">')
+    cap = f"<figcaption>{caption}</figcaption>" if caption else ""
+    return (f'<figure class="{cls} fader" data-fader aria-roledescription="carousel" aria-label="PBS photos">'
+            f'<div class="fader-track">{"".join(imgs)}</div>{cap}</figure>')
+
+
+def team_shots(prefix, order):
+    return [(f"{prefix}-{n}", PHOTO_ALT[f"why-{n}" if prefix == "why" else f"card-{n}"]) for n in order]
+
+
 def page_hero(r, trail, h1, lead, actions=True, extra="", photo=None):
     home = r or "./"
     crumbs = [("Home", home)] + trail[:-1]
     bc = "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in crumbs) + f'<li aria-current="page">{trail[-1][0]}</li>'
     act = (f'<div class="page-hero-actions"><a href="{r}contact-us/#form" class="btn btn-gold btn-lg">Book a consultation</a>'
            f'<a href="tel:{PHONE_TEL}" class="btn btn-ghost btn-lg"><svg class="i"><use href="#i-phone"/></svg>{PHONE}</a></div>') if actions else ""
-    portrait = photo == "ceo"
-    fig = (f'<figure class="page-hero-photo{" page-hero-photo--portrait" if portrait else ""}"><img src="{r}assets/images/team/{photo}.webp" '
-           f'width="{800 if portrait else 1200}" height="{1000 if portrait else 750}" alt="{PHOTO_ALT[photo]}"></figure>') if photo else ""
+    if photo == "ceo":
+        fig = (f'<figure class="page-hero-photo page-hero-photo--portrait"><img src="{r}assets/images/team/ceo.webp" '
+               f'width="800" height="1000" alt="{PHOTO_ALT["ceo"]}"></figure>')
+    elif photo:   # a slideshow that starts on this page's own photo
+        order = rotate(TEAM, int(photo.split("-")[1]))
+        fig = fader(r, "page-hero-photo", team_shots("card", order), 1200, 750, lazy=False)
+    else:
+        fig = ""
     return f"""<section class="page-hero{' has-photo' if photo else ''}">
   <svg class="watermark watermark--dark" aria-hidden="true"><use href="#bars"/></svg>
   <div class="container page-hero-in">
@@ -521,9 +552,7 @@ def build_home():
 <!-- WHY PBS -->
 <section class="section why" id="why">
   <div class="container why-grid">
-    <figure class="why-media reveal">
-      <img src="assets/images/team/why-arch.webp" width="800" height="1000" alt="{PHOTO_ALT['why-arch']}" loading="lazy">
-    </figure>
+    {fader("", "why-media reveal", team_shots("why", (4, 1, "6b")), 800, 1000)}
     <div class="why-copy reveal">
       <p class="eyebrow">Why Panambara</p>
       <h2>Straightforward advice.<br><em>Careful work.</em></h2>
@@ -543,7 +572,7 @@ def build_home():
 <section class="section ceo" id="ceo">
   <div class="container">
     <div class="ceo-card reveal">
-      <figure class="ceo-portrait"><img src="assets/images/team/ceo.webp" width="800" height="1000" alt="{PHOTO_ALT['ceo']}" loading="lazy"><figcaption>CEO, Panambara Business Solutions</figcaption></figure>
+      <figure class="ceo-portrait"><div class="ceo-portrait-img"><img src="assets/images/team/ceo.webp" width="800" height="1000" alt="{PHOTO_ALT['ceo']}" loading="lazy"></div><figcaption>CEO, Panambara Business Solutions</figcaption></figure>
       <div>
         <p class="eyebrow">A message from our CEO</p>
         <h2>Why I started <em>PBS</em></h2>
@@ -769,10 +798,7 @@ def build_about():
 
 <section class="section about-intro">
   <div class="container">
-    <figure class="about-banner reveal">
-      <img src="{r}assets/images/team/team-full.webp" width="1600" height="900" alt="{PHOTO_ALT['team-full']}" loading="lazy">
-      <figcaption>The PBS team.</figcaption>
-    </figure>
+    {fader(r, "about-banner reveal", team_shots("hero", TEAM), 1920, 1080, caption="The PBS team.")}
     <div class="about-grid">
       <div class="about-copy reveal">
         <p class="eyebrow">Who we are</p>
@@ -809,7 +835,7 @@ def build_about():
         <a href="tel:{PHONE_TEL}" class="btn btn-ghost"><svg class="i"><use href="#i-phone"/></svg>{PHONE}</a>
       </div>
     </div>
-    <figure class="visit-photo reveal"><img src="{r}assets/images/team/sign.webp" width="1400" height="723" alt="{PHOTO_ALT['sign']}" loading="lazy"></figure>
+    {fader(r, "visit-photo reveal", [("sign", PHOTO_ALT["sign"])] + team_shots("hero", (3, 4, 6)), 1400, 723)}
   </div>
 </section>
 {cta_band(r)}

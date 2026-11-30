@@ -225,6 +225,78 @@
     render();
   }
 
+  /* ---------- photo slideshows ----------
+     Cross-fades the photos inside each [data-fader]; runs only while it is on screen. */
+  const FADE_MS = 5000;
+  $$('[data-fader]').forEach(fig => {
+    const track = $('.fader-track', fig);
+    const imgs = $$('img', track);
+    if (imgs.length < 2) return;
+    let index = 0, timer = null, playing = !reduceMotion, visible = false, held = false, busy = false;
+
+    const bar = document.createElement('div');
+    bar.className = 'fader-bar';
+    const dots = imgs.map((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fader-dot';
+      b.setAttribute('aria-label', `Show photo ${i + 1} of ${imgs.length}`);
+      b.addEventListener('click', () => show(i));
+      bar.appendChild(b);
+      return b;
+    });
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'fader-toggle';
+    bar.appendChild(toggle);
+    track.appendChild(bar);
+
+    const load = (img) => { if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; } };
+    const mark = () => dots.forEach((d, i) => (i === index ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    const label = () => {
+      toggle.setAttribute('aria-label', playing ? 'Pause photos' : 'Play photos');
+      toggle.innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-${playing ? 'pause' : 'play'}"/></svg>`;
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      if (playing && visible && !held && !document.hidden) timer = setTimeout(() => show(index + 1), FADE_MS);
+    };
+    // wait for the next photo to be ready before fading, so there is never a blank frame
+    const show = (n) => {
+      const next = (n + imgs.length) % imgs.length;
+      if (next === index || busy) return schedule();
+      busy = true;
+      const img = imgs[next];
+      load(img);
+      const swap = () => {
+        imgs[index].classList.remove('is-on');
+        img.classList.add('is-on');
+        index = next;
+        busy = false;
+        mark();
+        schedule();
+      };
+      if (img.complete && img.naturalWidth) swap();
+      else {
+        img.addEventListener('load', swap, { once: true });
+        img.addEventListener('error', () => { busy = false; }, { once: true });
+      }
+    };
+
+    toggle.addEventListener('click', () => { playing = !playing; held = false; label(); schedule(); });
+    fig.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { held = true; schedule(); } });
+    fig.addEventListener('pointerleave', () => { held = false; schedule(); });
+    document.addEventListener('visibilitychange', schedule);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, { threshold: 0.35 }).observe(fig);
+    } else {
+      visible = true;
+    }
+    label();
+    mark();
+    schedule();
+  });
+
   /* ---------- video reels: thumbnail first, player loads on tap ----------
      The reel cards and their captions are in the page itself (built from tools/content.py);
      this only adds the thumbnails, the player and the arrows. */
