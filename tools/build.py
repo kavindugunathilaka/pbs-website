@@ -190,7 +190,8 @@ def head(r, title, desc, path, extra=(), home=False, noindex=False, modified=Non
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE_URL}/assets/images/team/og-share.jpg">
+<meta property="og:image" content="{SITE_URL}/assets/images/og-logo.jpg">
+<meta property="og:image:alt" content="PBS logo, Panambara Business Solutions">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:updated_time" content="{modified or CONTENT_UPDATED_ISO}">

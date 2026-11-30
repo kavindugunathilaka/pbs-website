@@ -3,7 +3,7 @@
 The originals are kept OUTSIDE this repo.
 Usage:  python tools/make_logo.py <folder-with-pbs-logo.jpg-and-pbs-icon.jpg>
 
-  pbs-logo.jpg  the bars + "PBS" logo         -> header, footer, search data
+  pbs-logo.jpg  the bars + "PBS" logo         -> header, footer, search data, link preview image
   pbs-icon.jpg  the three-bar mark only       -> favicon, app icons, CEO card
 """
 import os
@@ -64,6 +64,14 @@ header.save(os.path.join(img_dir, "logo.webp"), "WEBP", quality=92, method=6)
 flat = Image.new("RGBA", (header.width + 48, header.height + 48), (255, 255, 255, 255))
 flat.alpha_composite(header, (24, 24))
 flat.convert("RGB").save(os.path.join(img_dir, "logo.png"), optimize=True)
+
+# link preview image (what WhatsApp, Facebook, LinkedIn etc. show when the website address is shared).
+# The logo stays inside the middle square, because some apps crop the preview to a square.
+card = Image.new("RGBA", (1200, 630), (255, 255, 255, 255))
+w = 570
+big = resize(logo, (w, round(logo.height * w / logo.width)))
+card.alpha_composite(big, ((1200 - big.width) // 2, (630 - big.height) // 2))
+card.convert("RGB").save(os.path.join(img_dir, "og-logo.jpg"), quality=92, optimize=True)
 
 # the bars mark
 mh = 360
