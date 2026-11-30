@@ -63,7 +63,7 @@ e = html.escape
 
 def sprite():
     return """<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<linearGradient id="barsGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c46a"/><stop offset=".55" stop-color="#4f9a64"/><stop offset="1" stop-color="#0f4533"/></linearGradient>
+<linearGradient id="barsGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecba63"/><stop offset=".55" stop-color="#488856"/><stop offset="1" stop-color="#094636"/></linearGradient>
 <symbol id="bars" viewBox="0 0 112 160"><path d="M0 160V104q0-9 10-12l18-5v73z" fill="url(#barsGrad)"/><path d="M40 160V84q0-9 10-12l18-5v93z" fill="url(#barsGrad)"/><path d="M80 160V72q2-24 18-38 10-10 14-34v160z" fill="url(#barsGrad)"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
 <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 0 1 6.9 12.6l-.2.4.7 2.6-2.7-.7-.4.2A8.2 8.2 0 1 1 12 3.8Zm-3.4 4a1 1 0 0 0-.7.3c-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 5 4.3 2.4.9 2.9.7 3.4.7.5-.1 1.7-.7 2-1.4.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.4l-2-1c-.3-.1-.5-.2-.7.2l-.6.9c-.1.2-.3.2-.5.1-.3-.1-1.2-.5-2.2-1.4-.8-.7-1.4-1.6-1.6-1.9-.1-.3 0-.4.2-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.5-.4-.5-.6-.5h-.5Z"/></symbol>
@@ -181,7 +181,7 @@ def head(r, title, desc, path, extra=(), home=False, noindex=False, modified=Non
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="{robots}">
-<meta name="theme-color" content="#06231a">
+<meta name="theme-color" content="#062f24">
 <link rel="canonical" href="{canon}">
 {alt}<meta property="og:type" content="website">
 <meta property="og:locale" content="en_LK">

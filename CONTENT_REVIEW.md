@@ -57,6 +57,8 @@ Please check these before launch:
 31. **Registered name (done).** "Panambara Business Solutions (Pvt) Ltd" now appears in the footer copyright and on the Terms and Privacy pages, on the owner's instruction.
 32. **Logo and favicon.** Made from the two supplied artwork files (`tools/make_logo.py`). The logo's letters are dark green, so on the dark header and footer it sits on a white plate to keep its official colours. A light (reversed) version of the logo from the designer would remove the need for the plate.
 
+33. **Colours matched to the logo.** The site's greens and golds were retuned to the logo artwork (green #094636, gold #ECBA63, mid-green #488856).
+
 ## Photos (real team photos, added)
 
 17. **Staff consent.** The photos show nine staff members. Confirm everyone shown is happy to appear on a public website.
