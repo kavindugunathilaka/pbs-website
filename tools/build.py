@@ -489,6 +489,35 @@ def hero_html():
     return slides_html, pager_html
 
 
+# Short names for the service list in the phone version of the home hero
+SHORT = {
+    "taxation-tax-consultancy": "Tax Consultancy", "financial-management-accounting": "Accounting",
+    "audit-assurance": "Audit &amp; Assurance", "business-advisory-consultancy": "Business Advisory",
+    "corporate-compliance": "Corporate Compliance", "payroll-management": "Payroll (EPF / ETF)",
+    "web-development": "Web Development", "digital-marketing": "Digital Marketing",
+}
+
+
+def mobile_hero():
+    """Phones only: team photos above the main headline, then the eight services and the two main actions."""
+    photos = fader("", "hero-m-photo", [(f"hero-m-{n}", PHOTO_ALT[f"card-{n}"]) for n in (6, 4, 5, 3, 1)], 1200, 800)
+    items = "".join(
+        f'<li><a href="services/{sv["slug"]}/"><span class="hm-ico"><svg class="i"><use href="#{sv["icon"]}"/></svg></span><span>{SHORT[sv["slug"]]}</span></a></li>'
+        for sv in SERVICES)
+    more = f"""  <div class="container hero-m-more">
+    <nav aria-label="Our services">
+      <p class="hm-label">Our services</p>
+      <ul class="hm-services">{items}</ul>
+    </nav>
+    <div class="hm-actions">
+      <a href="contact-us/#form" class="btn btn-gold">Book a consultation</a>
+      <a href="{WA}" class="btn btn-ghost" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp</a>
+    </div>
+    <p class="hm-status" data-open-status><i class="pulse-dot"></i><span>Mon&ndash;Sat</span></p>
+  </div>"""
+    return photos, more
+
+
 def build_home():
     r = ""
     home_faqs = [FAQ_GENERAL[i] for i in HOME_FAQ_PICK]
@@ -505,6 +534,7 @@ def build_home():
         f'<div class="reveal"><dt>{lab}</dt><dd class="stat-num tnum" data-count="{n}" data-suffix="{suf}">{txt}</dd></div>'
         for lab, n, suf, txt in STATS)
     hero_slides, hero_pager = hero_html()
+    m_photos, m_more = mobile_hero()
     other = "".join(
         f'<a class="other-item" href="services/{slug}/"><span class="other-ico"><svg class="i"><use href="#{SLUGS[slug]["icon"]}"/></svg></span><span><strong>{e(SLUGS[slug]["title"])}</strong><small>{e(SLUGS[slug]["short"])}</small></span><svg class="i other-arrow"><use href="#i-arrow"/></svg></a>'
         for slug in OTHER)
@@ -514,7 +544,9 @@ def build_home():
 
 <!-- HERO SLIDER -->
 <section class="hero" id="home" aria-roledescription="carousel" aria-label="Featured services">
+  {m_photos}
 {hero_slides}
+{m_more}
 
 {hero_pager}
 

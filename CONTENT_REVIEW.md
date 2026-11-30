@@ -61,6 +61,8 @@ Please check these before launch:
 
 34. **Slideshows and colour grade.** Every photo spot now cross-fades between the team photos; only the CEO's portrait stays still. All photos share one colour grade (made by `tools/make_photos.py`; the originals are unchanged).
 
+35. **Phone hero.** On phones the home page now opens with the team photos, the main headline "Your trusted Tax & Finance Partner", a list of the eight services and two buttons. The other four headlines show on larger screens only. The contact panel (address, phone) is not repeated there; it is on the Contact page and in the footer.
+
 ## Photos (real team photos, added)
 
 17. **Staff consent.** The photos show nine staff members. Confirm everyone shown is happy to appear on a public website.

@@ -41,6 +41,8 @@
   const onScroll = () => {
     const y = window.scrollY;
     nav.classList.toggle('is-scrolled', y > 40);
+    // phones: the floating WhatsApp button stays out of the way while the home hero (which has its own) is on screen
+    document.body.classList.toggle('at-hero', !!hero && y < hero.offsetHeight - window.innerHeight * 0.4);
     if (!reduceMotion && heroImgs.length && hero && window.innerWidth > 760 && y < hero.offsetHeight) {
       heroImgs.forEach(img => { img.style.transform = `translate3d(0, ${y * 0.12}px, 0) scale(1.06)`; });
     }
@@ -161,7 +163,9 @@
     const pgs = $$('.pg', hero);
     const toggle = $('#pgToggle');
     let index = 0;
-    let playing = !reduceMotion;
+    // phones show only the first headline (with the service list under it), so the slider stays still there
+    const phone = window.matchMedia('(max-width: 760px)');
+    let playing = !reduceMotion && !phone.matches;
     hero.style.setProperty('--slide-ms', `${SLIDE_MS}ms`);
 
     const render = () => {
@@ -180,7 +184,7 @@
       void hero.offsetWidth;
       if (playing) hero.classList.add('is-running');
     };
-    const go = (n) => { index = (n + slides.length) % slides.length; render(); };
+    const go = (n) => { if (phone.matches) return; index = (n + slides.length) % slides.length; render(); };
 
     pgs.forEach((p, i) => p.addEventListener('click', () => go(i)));
     // each time the active progress bar finishes, move on
@@ -220,6 +224,11 @@
       if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1));
       x0 = null;
     }, { passive: true });
+
+    phone.addEventListener('change', () => {
+      if (phone.matches) { playing = false; index = 0; render(); }
+      else setPlaying(!reduceMotion && !hero.dataset.userPaused);
+    });
 
     if (!playing) toggle.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-play"/></svg>', toggle.setAttribute('aria-label', 'Play slideshow');
     render();
