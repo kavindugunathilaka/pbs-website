@@ -30,11 +30,13 @@ Service wording, FAQs, the four headline numbers and the "last updated" date liv
 python tools/build.py
 ```
 
-Set the real domain once known so canonical links, the sitemap and social previews use it:
+The site is live at https://www.panambara.lk (GitHub -> Vercel), and the build uses that address for canonical links, the sitemap, search data and link previews. To build for a different address:
 
 ```bash
-SITE_URL=https://www.your-domain.lk python tools/build.py
+SITE_URL=https://www.example.lk python tools/build.py
 ```
+
+`.vercelignore` keeps the notes (`*.md`) and `tools/` off the public domain.
 
 ## Run locally
 
@@ -52,7 +54,6 @@ Then open http://localhost:5500.
 ## Before going live
 
 - Work through the checklist in `CONTENT_REVIEW.md` (the Terms and Privacy pages in particular should be read by the owner, ideally a legal adviser).
-- Rebuild with the live domain (see above).
 
 ## Design notes
 

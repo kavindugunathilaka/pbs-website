@@ -31,7 +31,7 @@ PHOTO_ALT = {
     "sign": "The illuminated PBS sign reading Panambara Business Solutions",
     "ceo": "The CEO of Panambara Business Solutions, smiling, in a white blouse and glasses",
 }
-SITE_URL = os.environ.get("SITE_URL", "https://kavindugunathilaka.github.io/pbs-website").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://www.panambara.lk").rstrip("/")
 TODAY = datetime.date.today()
 NAME = "Panambara Business Solutions"
 LEGAL_NAME = NAME + " (Pvt)&nbsp;Ltd"   # registered name, used in the footer and legal pages
@@ -523,7 +523,7 @@ def build_home():
     r = ""
     home_faqs = [FAQ_GENERAL[i] for i in HOME_FAQ_PICK]
     ld_extra = [business_ld(), faq_ld(home_faqs), services_list_ld()] + [video_ld(rl) for rl in REELS]
-    h = head(r, f"{NAME} | Tax, Accounting & Business Services, Eheliyagoda",
+    h = head(r, f"{NAME} | Tax & Accounting, Eheliyagoda",
              "Tax, accounting, audit, advisory, compliance, payroll, web development and digital marketing in Eheliyagoda, Sri Lanka. Panambara Business Solutions, since 2015.",
              "", ld_extra, home=True)
     reels_html = "".join(
@@ -764,7 +764,7 @@ def build_service(sv):
               "audience": {"@type": "Audience", "audienceType": ", ".join(sv["audience"])},
               "hasOfferCatalog": {"@type": "OfferCatalog", "name": sv["title"], "itemListElement": [
                   {"@type": "Offer", "itemOffered": {"@type": "Service", "name": t, "description": d}} for t, d in sv["handle"]]}}
-    h = head(r, f"{sv['title']} in Eheliyagoda | {NAME}", sv["meta"], f"services/{sv['slug']}/",
+    h = head(r, f"{sv['nav']} in Eheliyagoda | Panambara", sv["meta"], f"services/{sv['slug']}/",
              [business_ld(), svc_ld, faq_ld(faq_items), breadcrumb_ld([("Home", ""), ("Services", "services/"), (sv["title"], f"services/{sv['slug']}/")])])
     updated = f'<p class="updated">Last updated: {CONTENT_UPDATED}</p>'
     body = f"""{nav(r, "svc:" + sv["slug"])}
@@ -998,14 +998,14 @@ def build_legal():
 
 
 def build_404():
-    r = ""
+    r = SITE_URL + "/"
     h = head(r, f"Page not found | {NAME}", "That page could not be found.", "404.html", noindex=True)
     body = f"""{nav(r, "")}
 <main id="main">
 <section class="page-hero"><svg class="watermark watermark--dark" aria-hidden="true"><use href="#bars"/></svg>
   <div class="container page-hero-in"><h1>Page <em>not found.</em></h1>
   <p class="page-lead">That page isn&rsquo;t here. Try the links below or call us on {PHONE}.</p>
-  <div class="page-hero-actions"><a href="./" class="btn btn-gold btn-lg">Back to home</a><a href="services/" class="btn btn-ghost btn-lg">Our services</a></div></div>
+  <div class="page-hero-actions"><a href="{r}" class="btn btn-gold btn-lg">Back to home</a><a href="{r}services/" class="btn btn-ghost btn-lg">Our services</a></div></div>
 </section>
 </main>
 """

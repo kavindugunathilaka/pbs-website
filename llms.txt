@@ -15,19 +15,19 @@
 - YouTube: https://www.youtube.com/channel/UCYsc7NPU5trLjidRzrCPwHA
 
 ## Services
-- [Taxation & Tax Consultancy](https://kavindugunathilaka.github.io/pbs-website/services/taxation-tax-consultancy/): Corporate tax, personal income tax, VAT, APIT, WHT and compliance.
-- [Financial Management & Accounting](https://kavindugunathilaka.github.io/pbs-website/services/financial-management-accounting/): Financial reporting, management accounts, budgeting and cash flow.
-- [Audit & Assurance](https://kavindugunathilaka.github.io/pbs-website/services/audit-assurance/): Internal audits, financial statement reviews and risk assessments.
-- [Business Advisory & Consultancy](https://kavindugunathilaka.github.io/pbs-website/services/business-advisory-consultancy/): Business registration, financial planning, business plans and investment appraisals.
-- [Corporate Compliance & Regulatory Affairs](https://kavindugunathilaka.github.io/pbs-website/services/corporate-compliance/): ROC compliance, company secretarial matters and statutory reporting.
-- [Payroll Management (EPF / ETF)](https://kavindugunathilaka.github.io/pbs-website/services/payroll-management/): Payroll on schedule, with EPF and ETF handled.
-- [Web Development](https://kavindugunathilaka.github.io/pbs-website/services/web-development/): Business websites that are mobile-friendly and easy to find.
-- [Digital Marketing](https://kavindugunathilaka.github.io/pbs-website/services/digital-marketing/): Facebook, LinkedIn, TikTok and Google profile set-up and management.
+- [Taxation & Tax Consultancy](https://www.panambara.lk/services/taxation-tax-consultancy/): Corporate tax, personal income tax, VAT, APIT, WHT and compliance.
+- [Financial Management & Accounting](https://www.panambara.lk/services/financial-management-accounting/): Financial reporting, management accounts, budgeting and cash flow.
+- [Audit & Assurance](https://www.panambara.lk/services/audit-assurance/): Internal audits, financial statement reviews and risk assessments.
+- [Business Advisory & Consultancy](https://www.panambara.lk/services/business-advisory-consultancy/): Business registration, financial planning, business plans and investment appraisals.
+- [Corporate Compliance & Regulatory Affairs](https://www.panambara.lk/services/corporate-compliance/): ROC compliance, company secretarial matters and statutory reporting.
+- [Payroll Management (EPF / ETF)](https://www.panambara.lk/services/payroll-management/): Payroll on schedule, with EPF and ETF handled.
+- [Web Development](https://www.panambara.lk/services/web-development/): Business websites that are mobile-friendly and easy to find.
+- [Digital Marketing](https://www.panambara.lk/services/digital-marketing/): Facebook, LinkedIn, TikTok and Google profile set-up and management.
 
 ## Pages
-- [About us](https://kavindugunathilaka.github.io/pbs-website/about-us/)
-- [CEO’s message: why PBS was started](https://kavindugunathilaka.github.io/pbs-website/ceo-message/)
-- [Contact us](https://kavindugunathilaka.github.io/pbs-website/contact-us/)
-- [Frequently asked questions](https://kavindugunathilaka.github.io/pbs-website/faq/)
+- [About us](https://www.panambara.lk/about-us/)
+- [CEO’s message: why PBS was started](https://www.panambara.lk/ceo-message/)
+- [Contact us](https://www.panambara.lk/contact-us/)
+- [Frequently asked questions](https://www.panambara.lk/faq/)
 
 Last updated: 30 November 2026

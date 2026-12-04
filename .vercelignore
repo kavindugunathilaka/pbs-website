@@ -1,0 +1,4 @@
+# Internal files that must not be served on www.panambara.lk
+*.md
+tools/
+.github/
