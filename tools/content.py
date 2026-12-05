@@ -275,9 +275,9 @@ SERVICES = [
 ]
 
 SERVICE_PHOTO = {
-    "taxation-tax-consultancy": "card-4", "financial-management-accounting": "card-1", "audit-assurance": "card-6",
-    "business-advisory-consultancy": "card-5", "corporate-compliance": "card-3", "payroll-management": "card-1",
-    "web-development": "card-6", "digital-marketing": "card-5",
+    "taxation-tax-consultancy": "card-35", "financial-management-accounting": "card-33", "audit-assurance": "card-32",
+    "business-advisory-consultancy": "card-34", "corporate-compliance": "card-34", "payroll-management": "card-33",
+    "web-development": "card-32", "digital-marketing": "card-34",
 }
 PRIMARY = ["taxation-tax-consultancy", "financial-management-accounting", "audit-assurance", "business-advisory-consultancy"]
 OTHER = ["corporate-compliance", "payroll-management", "web-development", "digital-marketing"]

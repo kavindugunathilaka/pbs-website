@@ -1,32 +1,31 @@
 """Create the website's photo crops from the original team photos.
 
-The originals (2000x1125 JPGs, numbered 1-6) are kept OUTSIDE this repo, e.g. D:/VOYAGE/PBS/photos.
+The originals are kept OUTSIDE this repo, e.g. D:/VOYAGE/PBS/photos.
 Usage:  python tools/make_photos.py D:/VOYAGE/PBS/photos
-Writes WebP crops (and one JPG for social sharing) into assets/images/team/.
+Writes WebP crops (and one JPG for search data) into assets/images/team/.
 
-Photo guide
-  1  four team members at a laptop        4  three at a laptop, one pointing
-  2  the illuminated PBS sign              5  three seated + one standing
-  3  the full team of nine                 6  four team members (closer shot)
+Photo guide (16:9 originals with the green studio background)
+  32  four team members, closer shot          34  the full team of nine
+  33  four team members, wider shot           35  three at a laptop, one pointing
+  2   the illuminated PBS sign                ceo  the CEO's portrait
 """
 import os
 import sys
 
-from PIL import Image, ImageEnhance, ImageStat
+from PIL import Image, ImageEnhance
 
 src = sys.argv[1]
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "images", "team")
 os.makedirs(out, exist_ok=True)
 
 
-# One grade for every photo, so they match each other and the site's green and gold:
+# A light grade for the sign and the CEO portrait, towards the site's green and gold:
 # shadows lean towards the brand green, highlights lean warm, whites are softened so they sit on dark backgrounds.
 CURVES = {  # (input, output) points per channel
     "r": [(0, 3), (64, 59), (128, 129), (192, 194), (255, 245)],
     "g": [(0, 11), (64, 66), (128, 129), (192, 190), (255, 240)],
     "b": [(0, 9), (64, 62), (128, 123), (192, 180), (255, 228)],
 }
-WALL_BOX, WALL_TARGET = (900, 20, 1100, 90), (207, 207, 205)   # a patch of plain wall in the team photos
 
 
 def lut(points, gain=1.0):
@@ -49,12 +48,7 @@ def grade(im, gains=(1.0, 1.0, 1.0), strength=1.0):
 
 
 def load(n):
-    im = Image.open(os.path.join(src, f"{n}.jpg")).convert("RGB")
-    gains = (1.0, 1.0, 1.0)
-    if n != 2:   # team photos share a white wall: use it to even out exposure and white balance between them
-        wall = ImageStat.Stat(im.crop(WALL_BOX)).mean
-        gains = tuple(t / w for t, w in zip(WALL_TARGET, wall))
-    return grade(im, gains)
+    return Image.open(os.path.join(src, f"{n}.png")).convert("RGB")
 
 
 def save(im, name, size, quality=78, fmt="WEBP"):
@@ -71,33 +65,25 @@ def crop(im, box):
     return im.crop(box)
 
 
-# Home hero slider: one slide per photo. Desktop = full 16:9 frame; phones = a 3:2 crop that keeps everyone in view
-for n in (6, 4, 5, 3, 1):
-    save(load(n), f"hero-{n}.webp", (1920, 1080), 76)
-    box = (100, 0, 1788, 1125) if n == 4 else (156, 0, 1844, 1125)
-    save(crop(load(n), box), f"hero-m-{n}.webp", (1200, 800), 76)
+# The new team photos already have the green background, so they are used as they are (no colour grade).
+# Left edge of each crop, chosen so nobody is cut off: (3:2 for phones, 16:10 for page headers)
+PHOTOS = {32: (140, 80), 33: (90, 40), 34: (130, 75), 35: (220, 100)}
+for n, (x_phone, x_card) in PHOTOS.items():
+    im = load(n)                                                                      # 1672 x 941
+    save(im, f"hero-{n}.webp", (1672, 941), 82)
+    save(im.crop((x_phone, 0, x_phone + 1412, 941)), f"hero-m-{n}.webp", (1200, 800), 82)
+    save(im.crop((x_card, 0, x_card + 1506, 941)), f"card-{n}.webp", (1200, 750), 80)
 
-# "Why Panambara" slideshow: 4:5 portrait crops, (photo, left edge)
-for key, n, x in (("4", 4, 460), ("1", 1, 420), ("6b", 6, 1090)):
-    save(crop(load(n), (x, 0, x + 900, 1125)), f"why-{key}.webp", (800, 1000), 78)
+# "Why Panambara" slideshow: square crops on the three seated faces, (photo, left edge)
+for n, x in ((35, 290), (32, 270), (33, 290)):
+    save(load(n).crop((x, 0, x + 941, 941)), f"why-{n}.webp", (900, 900), 82)
 
-# About page: the sign (photo 2, cropped to the sign only, which also leaves the framed certificates
-# on either side out of the picture). The team slideshows reuse the hero-{n} files.
-save(crop(load(2), (270, 175, 1790, 960)), "sign.webp", (1400, 723), 80)
+# About page: the sign (cropped to the sign only, which leaves the framed certificates out of the picture)
+sign = grade(Image.open(os.path.join(src, "2.jpg")).convert("RGB"))
+save(sign.crop((270, 175, 1790, 960)), "sign.webp", (1400, 723), 80)
 
-# Page-header photo cards (16:10)
-cards = {
-    "card-1.webp": (1, (140, 0, 1940, 1125)),
-    "card-3.webp": (3, (100, 0, 1900, 1125)),
-    "card-4.webp": (4, (0, 0, 1800, 1125)),
-    "card-5.webp": (5, (100, 0, 1900, 1125)),
-    "card-6.webp": (6, (130, 0, 1930, 1125)),
-}
-for name, (n, box) in cards.items():
-    save(crop(load(n), box), name, (1200, 750), 78)
-
-# Social share image (1200x630) from photo 6
-save(crop(load(6), (0, 40, 2000, 1090)), "og-share.jpg", (1200, 630), 84, fmt="JPEG")
+# 1200x630 team picture used in search data
+save(load(34).crop((0, 30, 1672, 908)), "og-share.jpg", (1200, 630), 86, fmt="JPEG")
 
 # CEO portrait (4:5, keeping the head and hands), if the original is in the photos folder
 if os.path.exists(os.path.join(src, "ceo.jpg")):

@@ -33,19 +33,15 @@
     if (url) a.href = url; else a.hidden = true;
   });
 
-  /* ---------- nav: scrolled state + hero image parallax ---------- */
+  /* ---------- nav: scrolled state ---------- */
   const nav = $('#nav');
   const hero = $('#home');
-  const heroImgs = $$('.slide-media img');
   let ticking = false;
   const onScroll = () => {
     const y = window.scrollY;
     nav.classList.toggle('is-scrolled', y > 40);
     // phones: the floating WhatsApp button stays out of the way while the home hero (which has its own) is on screen
     document.body.classList.toggle('at-hero', !!hero && y < hero.offsetHeight - window.innerHeight * 0.4);
-    if (!reduceMotion && heroImgs.length && hero && window.innerWidth > 760 && y < hero.offsetHeight) {
-      heroImgs.forEach(img => { img.style.transform = `translate3d(0, ${y * 0.12}px, 0) scale(1.06)`; });
-    }
     ticking = false;
   };
   window.addEventListener('scroll', () => {
@@ -184,7 +180,21 @@
       void hero.offsetWidth;
       if (playing) hero.classList.add('is-running');
     };
-    const go = (n) => { if (phone.matches) return; index = (n + slides.length) % slides.length; render(); };
+    // fetch a slide's photo ahead of time, and only change slides once the photo is ready (never an empty frame)
+    const photo = (i) => $('.slide-media img', slides[(i + slides.length) % slides.length]);
+    const preload = (i) => { const img = photo(i); if (img && !phone.matches) img.loading = 'eager'; };
+    let wanted = 0;
+    const go = (n) => {
+      if (phone.matches) return;
+      const target = (n + slides.length) % slides.length;
+      wanted = target;
+      const img = photo(target);
+      const swap = () => { if (wanted !== target) return; index = target; render(); preload(index + 1); };
+      if (!img || (img.complete && img.naturalWidth)) return swap();
+      preload(target);
+      img.addEventListener('load', swap, { once: true });
+      img.addEventListener('error', swap, { once: true });
+    };
 
     pgs.forEach((p, i) => p.addEventListener('click', () => go(i)));
     // each time the active progress bar finishes, move on
@@ -232,6 +242,7 @@
 
     if (!playing) toggle.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-play"/></svg>', toggle.setAttribute('aria-label', 'Play slideshow');
     render();
+    preload(index + 1);
   }
 
   /* ---------- photo slideshows ----------

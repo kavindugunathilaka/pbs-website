@@ -63,6 +63,8 @@ Please check these before launch:
 
 35. **Phone hero.** On phones the home page now opens with the team photos, the main headline "Your trusted Tax & Finance Partner", a list of the eight services and two buttons. The other four headlines show on larger screens only. The contact panel (address, phone) is not repeated there; it is on the Contact page and in the footer.
 
+36. **New team photos (December 2026).** The home page and all slideshows now use the four photos with the green background supplied by the owner. Please check each person looks right and agrees to the edited photo being published.
+
 ## Photos (real team photos, added)
 
 17. **Staff consent.** The photos show nine staff members. Confirm everyone shown is happy to appear on a public website.

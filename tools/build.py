@@ -20,14 +20,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import (CEO, CEO_DATE, CONTENT_UPDATED, CONTENT_UPDATED_ISO, FAQ_GENERAL, HOME_FAQ_PICK, HOME_OVERVIEW, LEGAL_UPDATED,  # noqa: E402
                      OTHER, PRIMARY, REELS, SERVICE_PHOTO, SERVICES, STATS, STATS_SOURCE, STEPS, common_faqs)
 PHOTO_ALT = {
-    "card-1": "Four PBS team members in green PBS polo shirts reviewing documents together at a laptop",
-    "card-3": "The full PBS team of nine in green PBS polo shirts gathered around a laptop",
-    "card-4": "Three PBS team members working together at a laptop, one pointing at the screen",
-    "card-5": "Three PBS team members seated at a laptop with a colleague standing beside them",
-    "card-6": "Four PBS team members in green polo shirts looking through documents at a laptop",
-    "why-4": "Three PBS team members working at a laptop, one pointing at the screen",
-    "why-1": "Three PBS team members sharing a document in front of a laptop",
-    "why-6b": "Two PBS team members in green PBS polo shirts, one seated and one beside the sofa",
+    "card-32": "Four PBS team members in green polo shirts reviewing documents together at a laptop",
+    "card-33": "Four PBS team members on a sofa working through a document at a laptop",
+    "card-34": "The full PBS team of nine in green PBS polo shirts gathered around a laptop",
+    "card-35": "Three PBS team members working at a laptop, one pointing at the screen",
+    "why-35": "Three PBS team members at a laptop, one pointing",
+    "why-32": "Three PBS team members sharing a document at a laptop",
+    "why-33": "Three PBS team members working together on a sofa",
     "sign": "The illuminated PBS sign reading Panambara Business Solutions",
     "ceo": "The CEO of Panambara Business Solutions, smiling, in a white blouse and glasses",
 }
@@ -167,7 +166,7 @@ def breadcrumb_ld(trail):
 
 def head(r, title, desc, path, extra=(), home=False, noindex=False, modified=None):
     canon = f"{SITE_URL}/{path}"
-    preload = f'<link rel="preload" as="image" href="{r}assets/images/team/hero-6.webp" media="(min-width: 761px)">\n' if home else ""
+    preload = f'<link rel="preload" as="image" href="{r}assets/images/team/hero-32.webp" media="(min-width: 761px)">\n' if home else ""
     ld_all = list(extra) + [webpage_ld(canon, title, desc, modified)] + ([website_ld()] if home else [])
     robots = "noindex,follow" if noindex else "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
     alt = "" if noindex else f'''<link rel="alternate" hreflang="en-LK" href="{canon}">
@@ -360,7 +359,7 @@ def footer(r):
 
 
 # Photo slideshows (every photo spot except the CEO's portrait, which stays still)
-TEAM = (3, 6, 4, 5, 1)
+TEAM = (34, 32, 35, 33)
 
 
 def rotate(items, first):
@@ -437,15 +436,15 @@ def card(r, slug, n):
 
 
 HERO = [
-    dict(n=6, label="Welcome", ih="66%", pos="0%"),
-    dict(n=4, label="Tax services", eyebrow="Tax services", l1="Simplifying", l2="Tax &amp; Business Compliance.",
-         link=("services/taxation-tax-consultancy/", "Explore tax services"), ih="66%", pos="0%"),
-    dict(n=5, label="Corporate compliance", eyebrow="Corporate compliance", l1="Professional", l2="Company Secretarial Services.",
-         link=("services/corporate-compliance/", "Explore corporate compliance"), ih="66%", pos="0%"),
-    dict(n=3, label="Our team", eyebrow="Our team", l1="One team for your", l2="tax, payroll and filings.",
-         link=("about-us/", "Meet the team"), ih="60%", pos="0%"),
-    dict(n=1, label="Accounting &amp; payroll", eyebrow="Accounting &amp; payroll", l1="Books and payroll,", l2="kept in order.",
-         link=("services/financial-management-accounting/", "Our accounting services"), ih="66%", pos="0%"),
+    dict(n=32, label="Welcome"),
+    dict(n=35, label="Tax services", eyebrow="Tax services", l1="Simplifying", l2="Tax &amp; Business Compliance.",
+         link=("services/taxation-tax-consultancy/", "Explore tax services")),
+    dict(n=33, label="Corporate compliance", eyebrow="Corporate compliance", l1="Professional", l2="Company Secretarial Services.",
+         link=("services/corporate-compliance/", "Explore corporate compliance")),
+    dict(n=34, label="Our team", eyebrow="Our team", l1="One team for your", l2="tax, payroll and filings.",
+         link=("about-us/", "Meet the team")),
+    dict(n=35, label="Accounting &amp; payroll", eyebrow="Accounting &amp; payroll", l1="Books and payroll,", l2="kept in order.",
+         link=("services/financial-management-accounting/", "Our accounting services")),
 ]
 
 
@@ -458,7 +457,7 @@ def hero_html():
         alt = PHOTO_ALT[f"card-{n}"]
         attrs = 'fetchpriority="high"' if first else 'loading="lazy" decoding="async"'
         pic = (f'<picture><source media="(max-width: 760px)" srcset="assets/images/team/hero-m-{n}.webp">'
-               f'<img src="assets/images/team/hero-{n}.webp" width="1920" height="1080" alt="{alt}" {attrs}></picture>')
+               f'<img src="assets/images/team/hero-{n}.webp" width="1672" height="941" alt="{alt}" {attrs}></picture>')
         if first:
             text = """<p class="hero-eyebrow"><span>Panambara Business Solutions</span><i></i><span>Est. 2015</span></p>
         <h1 class="hero-title">
@@ -473,10 +472,9 @@ def hero_html():
           <span class="line"><em>{sl['l2']}</em></span>
         </h2>
         <a href="{href}" class="slide-link">{label} <svg class="i"><use href="#i-arrow"/></svg></a>"""
-        slides.append(f"""    <article class="slide slide--photo{'' if first else ' slide--compact'}{' is-active' if first else ''}" style="--ih:{sl['ih']};--ipos:{sl['pos']}" role="group" aria-roledescription="slide" aria-label="{i + 1} of {total}: {sl['label']}">
+        slides.append(f"""    <article class="slide slide--photo{'' if first else ' slide--compact'}{' is-active' if first else ''}" role="group" aria-roledescription="slide" aria-label="{i + 1} of {total}: {sl['label']}">
       <div class="slide-media">
         {pic}
-        <div class="slide-shade"></div>
       </div>
       <div class="container slide-body">
         {text}
@@ -501,7 +499,7 @@ SHORT = {
 
 def mobile_hero():
     """Phones only: team photos above the main headline, then the eight services and the two main actions."""
-    photos = fader("", "hero-m-photo", [(f"hero-m-{n}", PHOTO_ALT[f"card-{n}"]) for n in (6, 4, 5, 3, 1)], 1200, 800)
+    photos = fader("", "hero-m-photo", [(f"hero-m-{n}", PHOTO_ALT[f"card-{n}"]) for n in (32, 35, 33, 34)], 1200, 800)
     items = "".join(
         f'<li><a href="services/{sv["slug"]}/"><span class="hm-ico"><svg class="i"><use href="#{sv["icon"]}"/></svg></span><span>{SHORT[sv["slug"]]}</span></a></li>'
         for sv in SERVICES)
@@ -586,7 +584,7 @@ def build_home():
 <!-- WHY PBS -->
 <section class="section why" id="why">
   <div class="container why-grid">
-    {fader("", "why-media reveal", team_shots("why", (4, 1, "6b")), 800, 1000)}
+    {fader("", "why-media reveal", team_shots("why", (35, 32, 33)), 900, 900)}
     <div class="why-copy reveal">
       <p class="eyebrow">Why Panambara</p>
       <h2>Straightforward advice.<br><em>Careful work.</em></h2>
@@ -732,7 +730,7 @@ def build_services_index():
              "services/", [business_ld(), services_list_ld(), breadcrumb_ld([("Home", ""), ("Services", "services/")])])
     body = f"""{nav(r, "services")}
 <main id="main">
-{page_hero(r, trail, "Our <em>services</em>", lead, photo="card-3", extra=f'<p class="updated">Last updated: {CONTENT_UPDATED}</p>')}
+{page_hero(r, trail, "Our <em>services</em>", lead, photo="card-34", extra=f'<p class="updated">Last updated: {CONTENT_UPDATED}</p>')}
 <section class="section services">
   <svg class="watermark watermark--paper" aria-hidden="true"><use href="#bars"/></svg>
   <div class="container"><div class="svc-grid svc-grid--3">{cards}</div></div>
@@ -828,11 +826,11 @@ def build_about():
              "about-us/", [business_ld(), breadcrumb_ld([("Home", ""), ("About Us", "about-us/")])])
     body = f"""{nav(r, "about")}
 <main id="main">
-{page_hero(r, trail, "About <em>Panambara</em>", "An accounting and tax practice on Old Railway Street in Eheliyagoda, established in 2015.", photo="card-5")}
+{page_hero(r, trail, "About <em>Panambara</em>", "An accounting and tax practice on Old Railway Street in Eheliyagoda, established in 2015.", photo="card-32")}
 
 <section class="section about-intro">
   <div class="container">
-    {fader(r, "about-banner reveal", team_shots("hero", TEAM), 1920, 1080, caption="The PBS team.")}
+    {fader(r, "about-banner reveal", team_shots("hero", TEAM), 1672, 941, caption="The PBS team.")}
     <div class="about-grid">
       <div class="about-copy reveal">
         <p class="eyebrow">Who we are</p>
@@ -869,7 +867,7 @@ def build_about():
         <a href="tel:{PHONE_TEL}" class="btn btn-ghost"><svg class="i"><use href="#i-phone"/></svg>{PHONE}</a>
       </div>
     </div>
-    {fader(r, "visit-photo reveal", [("sign", PHOTO_ALT["sign"])] + team_shots("hero", (3, 4, 6)), 1400, 723)}
+    {fader(r, "visit-photo reveal", [("sign", PHOTO_ALT["sign"])] + team_shots("hero", (34, 35, 32)), 1400, 723)}
   </div>
 </section>
 {cta_band(r)}
@@ -886,7 +884,7 @@ def build_contact():
              "contact-us/", [business_ld(), breadcrumb_ld([("Home", ""), ("Contact Us", "contact-us/")])])
     body = f"""{nav(r, "contact")}
 <main id="main">
-{page_hero(r, trail, "Let&rsquo;s talk about <em>your numbers.</em>", "Call, message us on WhatsApp or send the form below. We&rsquo;ll get back to you.", actions=False, photo="card-6")}
+{page_hero(r, trail, "Let&rsquo;s talk about <em>your numbers.</em>", "Call, message us on WhatsApp or send the form below. We&rsquo;ll get back to you.", actions=False, photo="card-35")}
 
 <section class="section contact">
   <div class="contact-glow" aria-hidden="true"></div>
@@ -1078,7 +1076,7 @@ def build_faq():
              "faq/", [business_ld(), faq_ld(FAQ_GENERAL), breadcrumb_ld([("Home", ""), ("FAQ", "faq/")])])
     body = f"""{nav(r, "faq")}
 <main id="main">
-{page_hero(r, trail, "Frequently asked <em>questions</em>", overview, photo="card-1", extra=f'<p class="updated">Last updated: {CONTENT_UPDATED}</p>')}
+{page_hero(r, trail, "Frequently asked <em>questions</em>", overview, photo="card-33", extra=f'<p class="updated">Last updated: {CONTENT_UPDATED}</p>')}
 <section class="section faq-page">
   <div class="container">
     <div class="faqs">{faq_html(FAQ_GENERAL)}</div>
