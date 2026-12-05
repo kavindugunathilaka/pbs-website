@@ -13,7 +13,7 @@
 
   const WHATSAPP = '94716664111';
   const EMAIL = 'info@panambara.lk';
-  const SLIDE_MS = 7000;
+  const SLIDE_MS = 5000;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -159,37 +159,53 @@
     const pgs = $$('.pg', hero);
     const toggle = $('#pgToggle');
     let index = 0;
-    // phones show only the first headline (with the service list under it), so the slider stays still there
-    const phone = window.matchMedia('(max-width: 760px)');
-    let playing = !reduceMotion && !phone.matches;
+    let playing = true;
+    let timer = null;
+    let cleanup = null;
     hero.style.setProperty('--slide-ms', `${SLIDE_MS}ms`);
 
-    const render = () => {
+    // the next slide comes after SLIDE_MS; hovering, clicking or touching never stops it (only the pause button)
+    const schedule = () => {
+      clearTimeout(timer);
+      hero.classList.remove('is-running');          // restart the little progress bar with the timer
+      void hero.offsetWidth;
+      if (!playing || document.hidden) return;
+      hero.classList.add('is-running');
+      timer = setTimeout(() => go(index + 1), SLIDE_MS);
+    };
+    const render = (leaving = -1) => {
+      clearTimeout(cleanup);
       slides.forEach((s, i) => {
         const on = i === index;
         s.classList.toggle('is-active', on);
+        s.classList.toggle('is-leaving', i === leaving && !on);
         s.setAttribute('aria-hidden', String(!on));
         on ? s.removeAttribute('inert') : s.setAttribute('inert', '');
       });
+      cleanup = setTimeout(() => slides.forEach(s => s.classList.remove('is-leaving')), 850);
       pgs.forEach((p, i) => {
         p.classList.toggle('is-active', i === index);
         i === index ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current');
       });
-      // restart the progress animation, which also drives the auto-advance
-      hero.classList.remove('is-running');
-      void hero.offsetWidth;
-      if (playing) hero.classList.add('is-running');
+      schedule();
     };
     // fetch a slide's photo ahead of time, and only change slides once the photo is ready (never an empty frame)
     const photo = (i) => $('.slide-media img', slides[(i + slides.length) % slides.length]);
-    const preload = (i) => { const img = photo(i); if (img && !phone.matches) img.loading = 'eager'; };
+    const preload = (i) => { const img = photo(i); if (img) img.loading = 'eager'; };
     let wanted = 0;
     const go = (n) => {
-      if (phone.matches) return;
       const target = (n + slides.length) % slides.length;
       wanted = target;
       const img = photo(target);
-      const swap = () => { if (wanted !== target) return; index = target; render(); preload(index + 1); };
+      const swap = () => {
+        if (wanted !== target || target === index) return;
+        const leaving = index;
+        hero.classList.toggle('is-back', n < index);   // going back moves the other way
+        hero.classList.add('has-moved');
+        index = target;
+        render(leaving);
+        preload(index + 1);
+      };
       if (!img || (img.complete && img.naturalWidth)) return swap();
       preload(target);
       img.addEventListener('load', swap, { once: true });
@@ -197,28 +213,14 @@
     };
 
     pgs.forEach((p, i) => p.addEventListener('click', () => go(i)));
-    // each time the active progress bar finishes, move on
-    hero.addEventListener('animationend', (e) => {
-      if (e.animationName === 'fill' && playing) go(index + 1);
+
+    toggle.addEventListener('click', () => {
+      playing = !playing;
+      toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+      toggle.innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-${playing ? 'pause' : 'play'}"/></svg>`;
+      schedule();
     });
-
-    const setPlaying = (on, byUser) => {
-      playing = on;
-      hero.classList.toggle('is-running', on);
-      if (on) { hero.classList.remove('is-paused'); render(); }
-      toggle.setAttribute('aria-label', on ? 'Pause slideshow' : 'Play slideshow');
-      toggle.innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-${on ? 'pause' : 'play'}"/></svg>`;
-      if (byUser) hero.dataset.userPaused = on ? '' : '1';
-    };
-    toggle.addEventListener('click', () => setPlaying(!playing, true));
-
-    // pause while pointer is over the hero or focus is inside it
-    const hold = (on) => { if (playing) hero.classList.toggle('is-paused', on); };
-    hero.addEventListener('pointerenter', () => hold(true));
-    hero.addEventListener('pointerleave', () => hold(false));
-    hero.addEventListener('focusin', () => hold(true));
-    hero.addEventListener('focusout', () => hold(false));
-    document.addEventListener('visibilitychange', () => hold(document.hidden));
+    document.addEventListener('visibilitychange', schedule);
 
     hero.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') go(index + 1);
@@ -235,12 +237,6 @@
       x0 = null;
     }, { passive: true });
 
-    phone.addEventListener('change', () => {
-      if (phone.matches) { playing = false; index = 0; render(); }
-      else setPlaying(!reduceMotion && !hero.dataset.userPaused);
-    });
-
-    if (!playing) toggle.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-play"/></svg>', toggle.setAttribute('aria-label', 'Play slideshow');
     render();
     preload(index + 1);
   }

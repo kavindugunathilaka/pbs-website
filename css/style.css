@@ -215,12 +215,28 @@ body.nav-open .sheet{clip-path:circle(150% at calc(100% - 44px) 48px);visibility
 .slide{
   grid-area:1/1;position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;column-gap:clamp(24px,3.6vw,48px);
   width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--pad);
-  /* one slide fades out before the next fades in, so two photos are never on top of each other */
-  opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s;
+  opacity:0;visibility:hidden;
 }
-.slide.is-active{opacity:1;visibility:visible;transition:opacity .5s ease .35s,visibility 0s .35s}
+.slide.is-active,.slide.is-leaving{opacity:1;visibility:visible}
+.slide.is-leaving{pointer-events:none}
 
-.slide-media{order:2;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:var(--forest-900);border:1px solid rgba(236,186,99,.35);box-shadow:0 40px 70px -36px rgba(0,0,0,.75)}
+/* photo and heading move together: the old photo leaves to one side while the new one comes in from the other */
+.slide-media picture{will-change:transform}
+.has-moved .slide.is-active .slide-media picture{animation:photoIn .8s cubic-bezier(.65,0,.25,1) both}
+.slide.is-leaving .slide-media picture{animation:photoOut .8s cubic-bezier(.65,0,.25,1) both}
+.has-moved.is-back .slide.is-active .slide-media picture{animation-name:photoInBack}
+.is-back .slide.is-leaving .slide-media picture{animation-name:photoOutBack}
+@keyframes photoIn{from{transform:translateX(101%)}to{transform:none}}
+@keyframes photoOut{from{transform:none}to{transform:translateX(-101%)}}
+@keyframes photoInBack{from{transform:translateX(-101%)}to{transform:none}}
+@keyframes photoOutBack{from{transform:none}to{transform:translateX(101%)}}
+/* the old heading lifts away as the new one rises into place */
+.slide.is-leaving .hero-title .line>*{transform:none}
+.slide.is-leaving .hero-eyebrow,.slide.is-leaving .slide-link{opacity:1;transform:none}
+.slide.is-leaving .slide-body{animation:headOut .28s ease both}
+@keyframes headOut{to{opacity:0;transform:translateY(-18px)}}
+
+.slide-media{order:2;aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid rgba(236,186,99,.35);box-shadow:0 40px 70px -36px rgba(0,0,0,.75)}
 .slide-media picture{display:block;width:100%;height:100%}
 .slide-media img{width:100%;height:100%;object-fit:cover}
 
@@ -257,13 +273,13 @@ body.nav-open .sheet{clip-path:circle(150% at calc(100% - 44px) 48px);visibility
 
 /* staggered entrance each time a slide becomes active */
 .slide .hero-eyebrow,.slide .slide-sub,.slide .hero-badges,.slide .slide-cta,.slide .slide-link{opacity:0;transform:translateY(14px)}
-.slide.is-active .hero-title .line>*{animation:rise 1.1s var(--ease) forwards}
-.slide.is-active .hero-title .line:nth-child(1)>*{animation-delay:.15s}
-.slide.is-active .hero-title .line:nth-child(2)>*{animation-delay:.3s}
-.slide.is-active .hero-eyebrow{animation:up .9s .05s var(--ease) forwards}
+.slide.is-active .hero-title .line>*{animation:rise .8s var(--ease) forwards}
+.slide.is-active .hero-title .line:nth-child(1)>*{animation-delay:.18s}
+.slide.is-active .hero-title .line:nth-child(2)>*{animation-delay:.28s}
+.slide.is-active .hero-eyebrow{animation:up .6s .12s var(--ease) forwards}
 .slide.is-active .slide-sub{animation:up .9s .6s var(--ease) forwards}
 .slide.is-active .hero-badges{animation:up .9s .75s var(--ease) forwards}
-.slide.is-active .slide-cta,.slide.is-active .slide-link{animation:up .9s .9s var(--ease) forwards}
+.slide.is-active .slide-cta,.slide.is-active .slide-link{animation:up .6s .45s var(--ease) forwards}
 @keyframes rise{to{transform:translateY(0)}}
 @keyframes up{to{opacity:1;transform:none}}
 
@@ -317,22 +333,18 @@ a.dock-value:hover{color:var(--gold-200)}
 }
 
 /* phone hero: team photos, the main headline, the services, then the two actions */
-.hero-m-photo,.hero-m-more{display:none}
+.hero-m-more{display:none}
 @media (max-width:760px){
   .hero{min-height:0;display:block;padding:90px 0 24px}
-  .hero-m-photo{display:block;margin:0 var(--pad);border-radius:22px;overflow:hidden}
-  .hero-m-photo .fader-track{aspect-ratio:3/2;border-radius:inherit}
-  .hero-slides{position:relative;inset:auto;display:block}
-  /* only the first headline on phones; it never slides away */
-  .slide{padding-inline:0;max-width:none}
-  .slide:not(:first-child){display:none}
-  .slide:first-child{display:block;opacity:1;visibility:visible;transition:none}
-  .slide .slide-body.container{padding-inline:var(--pad)}
-  .slide:first-child .slide-media{display:none}
+  .hero-slides{position:relative;inset:auto;display:grid}
+  .slide{display:flex;flex-direction:column;justify-content:flex-start;padding-inline:0;max-width:none;row-gap:0;min-width:0}
+  .slide-media{order:0;margin:0 var(--pad);aspect-ratio:3/2;border-radius:22px}
+  .slide .slide-body.container{order:1;padding-inline:var(--pad)}
   .slide--photo .slide-body{padding-top:18px;text-align:left}
   .hero-eyebrow{margin-bottom:12px}
   .hero-title{font-size:clamp(2rem,9.4vw,2.7rem)}
-  .pager,.hero-dock-wrap{display:none}
+  .hero-dock-wrap{display:none}
+  .pager{gap:14px;margin-top:14px}
   .hero-m-more{display:block;padding-top:20px}
   .hm-label{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-300);margin-bottom:10px}
   .hm-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -917,7 +929,13 @@ h2 em{color:var(--gold-700)}
   .footer-col{align-items:center}
   .footer-bottom{justify-content:center;flex-direction:column;gap:10px}
 }
-/* the new photos are bright and clear: no shade over the phone hero, and keep heads in frame in wide slots */
-.hero-m-photo .fader-track::after{background:none}
+/* keep heads in frame in wide slots */
 .about-banner .fader-track img{object-position:50% 40%}
+/* devices with animations turned off still change slides, with a gentle fade and no movement */
+@media (prefers-reduced-motion:reduce){
+  .slide.is-active{animation:slideFade .6s ease both !important;animation-duration:.6s !important}
+  .slide.is-leaving{opacity:0 !important}
+  .slide .slide-media picture{animation:none !important}
+}
+@keyframes slideFade{from{opacity:0}to{opacity:1}}
 

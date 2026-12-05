@@ -498,8 +498,7 @@ SHORT = {
 
 
 def mobile_hero():
-    """Phones only: team photos above the main headline, then the eight services and the two main actions."""
-    photos = fader("", "hero-m-photo", [(f"hero-m-{n}", PHOTO_ALT[f"card-{n}"]) for n in (32, 35, 33, 34)], 1200, 800)
+    """Phones only: the eight services and the two main actions, shown under the home slideshow."""
     items = "".join(
         f'<li><a href="services/{sv["slug"]}/"><span class="hm-ico"><svg class="i"><use href="#{sv["icon"]}"/></svg></span><span>{SHORT[sv["slug"]]}</span></a></li>'
         for sv in SERVICES)
@@ -514,7 +513,7 @@ def mobile_hero():
     </div>
     <p class="hm-status" data-open-status><i class="pulse-dot"></i><span>Mon&ndash;Sat</span></p>
   </div>"""
-    return photos, more
+    return more
 
 
 def build_home():
@@ -533,7 +532,7 @@ def build_home():
         f'<div class="reveal"><dt>{lab}</dt><dd class="stat-num tnum" data-count="{n}" data-suffix="{suf}">{txt}</dd></div>'
         for lab, n, suf, txt in STATS)
     hero_slides, hero_pager = hero_html()
-    m_photos, m_more = mobile_hero()
+    m_more = mobile_hero()
     other = "".join(
         f'<a class="other-item" href="services/{slug}/"><span class="other-ico"><svg class="i"><use href="#{SLUGS[slug]["icon"]}"/></svg></span><span><strong>{e(SLUGS[slug]["title"])}</strong><small>{e(SLUGS[slug]["short"])}</small></span><svg class="i other-arrow"><use href="#i-arrow"/></svg></a>'
         for slug in OTHER)
@@ -543,11 +542,10 @@ def build_home():
 
 <!-- HERO SLIDER -->
 <section class="hero" id="home" aria-roledescription="carousel" aria-label="Featured services">
-  {m_photos}
 {hero_slides}
-{m_more}
-
 {hero_pager}
+
+{m_more}
 
   <div class="container hero-dock-wrap">
     <div class="dock">
