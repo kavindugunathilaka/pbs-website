@@ -13,7 +13,7 @@
 
   const WHATSAPP = '94716664111';
   const EMAIL = 'info@panambara.lk';
-  const SLIDE_MS = 5000;
+  const SLIDE_MS = 3000;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -243,7 +243,7 @@
 
   /* ---------- photo slideshows ----------
      Cross-fades the photos inside each [data-fader]; runs only while it is on screen. */
-  const FADE_MS = 5000;
+  const FADE_MS = 3000;
   $$('[data-fader]').forEach(fig => {
     const track = $('.fader-track', fig);
     const imgs = $$('img', track);

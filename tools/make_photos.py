@@ -12,7 +12,7 @@ Photo guide (16:9 originals with the green studio background)
 import os
 import sys
 
-from PIL import Image, ImageEnhance
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
 src = sys.argv[1]
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "images", "team")
@@ -65,13 +65,35 @@ def crop(im, box):
     return im.crop(box)
 
 
+def breathe(im, top=0.09):
+    """Add a little more of the photo's own background above and beside it, so the website can fade the edges
+    into the page without fading anyone's head. The added strips are mirrored and softened; the photo itself is unchanged."""
+    w, h = im.size
+    t = round(h * top)
+    s = round((w * (h + t) / h - w) / 2)                         # keeps the same shape
+    wide = Image.new("RGB", (w + 2 * s, h + t))
+    mid = Image.new("RGB", (w, h + t))
+    mid.paste(ImageOps.flip(im.crop((0, 0, w, t))), (0, 0))
+    mid.paste(im, (0, t))
+    wide.paste(mid, (s, 0))
+    wide.paste(ImageOps.mirror(mid.crop((0, 0, s, h + t))), (0, 0))
+    wide.paste(ImageOps.mirror(mid.crop((w - s, 0, w, h + t))), (w + s, 0))
+    soft = wide.filter(ImageFilter.GaussianBlur(14))
+    keep = Image.new("L", (w, h), 0)                             # the original, feathered into the softened strips
+    ImageDraw.Draw(keep).rectangle([24, 24, w - 25, h], fill=255)
+    keep = keep.filter(ImageFilter.GaussianBlur(10))
+    ImageDraw.Draw(keep).rectangle([40, 40, w - 41, h], fill=255)
+    soft.paste(im, (s, t), keep)
+    return soft
+
+
 # The new team photos already have the green background, so they are used as they are (no colour grade).
 # Left edge of each crop, chosen so nobody is cut off: (3:2 for phones, 16:10 for page headers)
 PHOTOS = {32: (140, 80), 33: (90, 40), 34: (130, 75), 35: (220, 100)}
 for n, (x_phone, x_card) in PHOTOS.items():
     im = load(n)                                                                      # 1672 x 941
-    save(im, f"hero-{n}.webp", (1672, 941), 82)
-    save(im.crop((x_phone, 0, x_phone + 1412, 941)), f"hero-m-{n}.webp", (1200, 800), 82)
+    save(breathe(im), f"hero-{n}.webp", (1672, 941), 82)
+    save(breathe(im.crop((x_phone, 0, x_phone + 1412, 941))), f"hero-m-{n}.webp", (1200, 800), 82)
     save(im.crop((x_card, 0, x_card + 1506, 941)), f"card-{n}.webp", (1200, 750), 80)
 
 # "Why Panambara" slideshow: square crops on the three seated faces, (photo, left edge)
