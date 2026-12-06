@@ -175,6 +175,7 @@
     };
     const render = (leaving = -1) => {
       clearTimeout(cleanup);
+      slides.forEach(s => s.classList.remove('is-leaving'));
       slides.forEach((s, i) => {
         const on = i === index;
         s.classList.toggle('is-active', on);
@@ -182,7 +183,14 @@
         s.setAttribute('aria-hidden', String(!on));
         on ? s.removeAttribute('inert') : s.setAttribute('inert', '');
       });
-      cleanup = setTimeout(() => slides.forEach(s => s.classList.remove('is-leaving')), 850);
+      // the old slide stays until its photo has finished leaving (or 2.5s at most), so the frame is never empty
+      const gone = leaving >= 0 ? slides[leaving] : null;
+      if (gone && gone.classList.contains('is-leaving')) {
+        const done = () => gone.classList.remove('is-leaving');
+        const pic = $('.slide-media picture', gone);
+        if (pic) pic.addEventListener('animationend', done, { once: true });
+        cleanup = setTimeout(done, 2500);
+      }
       pgs.forEach((p, i) => {
         p.classList.toggle('is-active', i === index);
         i === index ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current');
