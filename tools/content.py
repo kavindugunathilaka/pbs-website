@@ -6,8 +6,8 @@ supplied. Items marked [draft] were written from the owner's short brief and are
 CONTENT_REVIEW.md for confirmation.
 """
 
-CONTENT_UPDATED = "30 November 2026"      # change only when the content really changes
-CONTENT_UPDATED_ISO = "2026-11-30"
+CONTENT_UPDATED = "16 December 2026"      # change only when the content really changes
+CONTENT_UPDATED_ISO = "2026-12-16"
 LEGAL_UPDATED = "30 November 2026"
 
 # Headline numbers supplied by the owner (shown exactly as given).

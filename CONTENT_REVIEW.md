@@ -65,6 +65,8 @@ Please check these before launch:
 
 36. **New team photos (December 2026).** The home page and all slideshows now use the four photos with the green background supplied by the owner. Please check each person looks right and agrees to the edited photo being published.
 
+37. **Award (added 16 December 2026).** The home page and About page announce the Silver Award (Micro Category, Service Sector) at the Sabaragamuwa Province Entrepreneur of the Year 2026 Provincial Awards Ceremony, with the poster supplied by the owner. The wording follows the certificate. Please confirm it, and add the ceremony date if you want it shown.
+
 ## Photos (real team photos, added)
 
 17. **Staff consent.** The photos show nine staff members. Confirm everyone shown is happy to appear on a public website.

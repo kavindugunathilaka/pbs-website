@@ -969,3 +969,15 @@ h2 em{color:var(--gold-700)}
   .slide .slide-body.container{margin-top:-22px}
 }
 
+/* ---------- award ---------- */
+.award{background:var(--forest-900);color:#fff;overflow:hidden}
+.award::before{content:"";position:absolute;inset:0;background:radial-gradient(700px circle at 12% 50%,rgba(236,186,99,.16),transparent 62%);pointer-events:none}
+.award-grid{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.award-media{margin:0;border-radius:24px;overflow:hidden;border:1px solid rgba(236,186,99,.35);box-shadow:0 40px 70px -36px rgba(0,0,0,.75);max-width:460px;width:100%;margin-inline:auto}
+.award-media img{width:100%;height:auto;display:block}
+.award h2{font-size:clamp(1.6rem,3vw,2.4rem);color:#fff;margin-bottom:1rem}
+.award h2 em{color:var(--gold-300)}
+.award .lead{color:rgba(255,255,255,.82);margin-bottom:1rem}
+.award-thanks{color:rgba(255,255,255,.68)}
+@media (max-width:860px){.award-grid{grid-template-columns:1fr}.award-media{max-width:340px}}
+

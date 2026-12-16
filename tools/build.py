@@ -28,6 +28,7 @@ PHOTO_ALT = {
     "why-32": "Three PBS team members sharing a document at a laptop",
     "why-33": "Three PBS team members working together on a sofa",
     "sign": "The illuminated PBS sign reading Panambara Business Solutions",
+    "award": "Award poster: Panambara Business Solutions, Silver Award, Sabaragamuwa Province Entrepreneur of the Year 2026, with the framed certificate and the trophy",
     "ceo": "The CEO of Panambara Business Solutions, smiling, in a white blouse and glasses",
 }
 SITE_URL = os.environ.get("SITE_URL", "https://www.panambara.lk").rstrip("/")
@@ -102,7 +103,7 @@ def business_ld():
     return {
         "@context": "https://schema.org", "@type": "AccountingService", "@id": SITE_URL + "/#business",
         "name": NAME, "alternateName": "PBS", "slogan": "Your Trusted Tax & Finance Partner",
-        "description": HOME_OVERVIEW, "foundingDate": "2015", "url": SITE_URL + "/",
+        "description": HOME_OVERVIEW, "foundingDate": "2015", "url": SITE_URL + "/", "award": AWARD,
         "logo": SITE_URL + "/assets/images/logo.png", "image": SITE_URL + "/assets/images/team/og-share.jpg",
         "telephone": PHONE_TEL, "email": EMAIL,
         "sameAs": [FACEBOOK, LINKEDIN, YOUTUBE],
@@ -488,6 +489,26 @@ def hero_html():
     return slides_html, pager_html
 
 
+AWARD = "Silver Award, Micro Category (Service Sector), Sabaragamuwa Province Entrepreneur of the Year 2026"
+
+
+def award_section(r):
+    """The award announcement (home page and About page)."""
+    return f"""<!-- AWARD -->
+<section class="section award" id="award">
+  <div class="container award-grid">
+    <figure class="award-media reveal"><img src="{r}assets/images/award-silver-2026.webp" width="1080" height="1080" alt="{PHOTO_ALT['award']}" loading="lazy"></figure>
+    <div class="award-copy reveal">
+      <p class="eyebrow eyebrow--light">Award</p>
+      <h2><em>Silver Award,</em> Sabaragamuwa Province Entrepreneur of the Year 2026</h2>
+      <p class="lead">Panambara Business Solutions was recognised with the Silver Award in the Micro Category (Service Sector) at the Provincial Awards Ceremony.</p>
+      <p class="award-thanks">Thank you to our clients, partners and team for being part of this journey.</p>
+    </div>
+  </div>
+</section>
+"""
+
+
 # Short names for the service list in the phone version of the home hero
 SHORT = {
     "taxation-tax-consultancy": "Tax Consultancy", "financial-management-accounting": "Accounting",
@@ -579,6 +600,7 @@ def build_home():
   </div>
 </section>
 
+{award_section(r)}
 <!-- WHY PBS -->
 <section class="section why" id="why">
   <div class="container why-grid">
@@ -847,6 +869,7 @@ def build_about():
   </div>
 </section>
 
+{award_section(r)}
 <section class="section about-svc">
   <div class="container">
     <header class="section-head reveal"><p class="eyebrow">What we do</p><h2>{NUM[len(SERVICES)]} services, <em>one team.</em></h2></header>
@@ -1087,8 +1110,8 @@ def build_faq():
 
 
 def build_seo_files():
-    pages = ([("", CEO_DATE), ("ceo-message/", CEO_DATE), ("services/", CONTENT_UPDATED_ISO)] + [(f"services/{sv['slug']}/", CONTENT_UPDATED_ISO) for sv in SERVICES] +
-             [("about-us/", CEO_DATE), ("contact-us/", CONTENT_UPDATED_ISO), ("faq/", CONTENT_UPDATED_ISO),
+    pages = ([("", CONTENT_UPDATED_ISO), ("ceo-message/", CEO_DATE), ("services/", CONTENT_UPDATED_ISO)] + [(f"services/{sv['slug']}/", CONTENT_UPDATED_ISO) for sv in SERVICES] +
+             [("about-us/", CONTENT_UPDATED_ISO), ("contact-us/", CONTENT_UPDATED_ISO), ("faq/", CONTENT_UPDATED_ISO),
               ("terms-and-conditions/", "2026-11-30"), ("privacy-policy/", "2026-11-30")])
     urls = "".join(f"  <url><loc>{SITE_URL}/{pth}</loc><lastmod>{d}</lastmod></url>\n" for pth, d in pages)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
@@ -1106,6 +1129,7 @@ def build_seo_files():
 - Other phone lines: {", ".join(t for t, _ in OTHER_LINES)}
 - Email: {EMAIL}
 - Office hours: Monday to Friday 9:00 am to 5:00 pm, Saturday 9:00 am to 1:00 pm, closed Sunday
+- Award: {AWARD}
 - Facebook: {FACEBOOK}
 - LinkedIn: {LINKEDIN}
 - YouTube: {YOUTUBE}
