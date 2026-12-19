@@ -489,6 +489,10 @@ def hero_html():
     return slides_html, pager_html
 
 
+AWARD_PHOTO_ALT = (
+    "The Director of Panambara Business Solutions holding the Silver Award trophy on stage with three officials at the Sabaragamuwa Province Entrepreneur of the Year 2026 ceremony",
+    "The Director of Panambara Business Solutions receiving the Silver Award trophy on stage, with a colleague and three officials, at the Sabaragamuwa Province Entrepreneur of the Year 2026 ceremony",
+)
 AWARD = "Silver Award, Micro Category (Service Sector), Sabaragamuwa Province Entrepreneur of the Year 2026"
 
 
@@ -503,6 +507,7 @@ def award_section(r):
       <h2><em>Silver Award,</em> Sabaragamuwa Province Entrepreneur of the Year 2026</h2>
       <p class="lead">Panambara Business Solutions was recognised with the Silver Award in the Micro Category (Service Sector) at the Provincial Awards Ceremony.</p>
       <p class="award-thanks">Thank you to our clients, partners and team for being part of this journey.</p>
+      {fader(r, "award-gallery", [("award-ceremony-1", AWARD_PHOTO_ALT[0]), ("award-ceremony-2", AWARD_PHOTO_ALT[1])], 1200, 800, caption="On stage at the Provincial Awards Ceremony.")}
     </div>
   </div>
 </section>
